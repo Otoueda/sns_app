@@ -10,6 +10,7 @@ def postform(request):
             image=request.POST.get("image"),
             post_by=request.user,
         )
+        return render (request,"main/home.html")
         
 
     return render(request,"main/postform.html")
