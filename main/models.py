@@ -22,8 +22,8 @@ class ChatRoom(models.Model):
     )
     user2 = models.ForeignKey(
         User,
-        on_delete=models.CASCADE,
         verbose_name="ユーザー２",
+        on_delete=models.CASCADE,
         related_name="user2"
     )
 
