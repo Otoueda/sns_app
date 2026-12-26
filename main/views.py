@@ -29,7 +29,11 @@ def user(request,user_id):
     return render(request,"main/user.html", context)
 
 def chat(request):
-    return render(request,"main/chat.html")
+    users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    context = {
+        "users": users,
+    }
+    return render(request,"main/chat.html", context)
 
 def room(request,room_id):
     return render(request,"main/room.html")
