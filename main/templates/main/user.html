@@ -1,0 +1,35 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/account.css' %}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="account-profile">
+        <h1 class="account-name">{{ account_user.username }}</h1>
+    </div>
+
+    <section class="account-posts">
+        <h2 class="account-posts-title">投稿</h2>
+        <div class="post-grid">
+            {% for post in posts %}
+            <!-- 投稿がある場合の処理 -->
+            <article class="post-card">
+                <img class="post-image" src="{{post.image.url}}">
+            </article>
+            {% empty %}
+            <!-- 投稿がない場合の処理 -->
+            <div class="post-empty">まだ投稿がありません</div>
+            
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}
