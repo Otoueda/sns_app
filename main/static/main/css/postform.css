@@ -1,0 +1,72 @@
+/* 投稿フォームの見た目 */
+
+.post-form-section {
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(30, 28, 45, 0.08);
+}
+
+.post-form-section h1 {
+    margin: 0 0 22px;
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.post-form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.post-form-section label {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-form-section input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 11px 13px;
+    border: 1px solid #d9d9e0;
+    border-radius: 12px;
+    outline: none;
+    color: var(--ink);
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.post-form-section input[type="file"] {
+    padding: 9px;
+    background-color: #fafafd;
+}
+
+.post-form-section input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.13);
+}
+
+.post-form-section .primary-button {
+    align-self: flex-start;
+    min-width: 160px;
+    margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+    .post-form-section {
+        margin: 12px auto;
+        padding: 20px;
+    }
+
+    .post-form-section .primary-button {
+        align-self: stretch;
+    }
+}
