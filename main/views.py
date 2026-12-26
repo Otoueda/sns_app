@@ -1,11 +1,21 @@
+from django.shortcuts import render
 from django.shortcuts import render,redirect, get_object_or_404
-from.models import User
+from.models import User, Post
 
 
 def home(request):
     return render(request, "main/home.html")
 
 def postform(request):
+    if request.method == "POST":
+        Post.objects.create(
+            text=request.POST.get("text"),
+            image=request.POST.get("image"),
+            post_by=request.user,
+        )
+        return render (request,"main/home.html")
+        
+
     return render(request,"main/postform.html")
 
 def user(request,user_id):
