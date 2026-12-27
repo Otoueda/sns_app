@@ -6,7 +6,12 @@
     {% for post in posts %}
         <article class="post-card">
             <div class="post-header">
-                <span class="post-user">{{ post.post_by.username }}</span>
+                <span class="post-user">
+                    <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
+                </span>
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="Post Image" class="post-image">
+                {% endif %}
             </div>
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
         </article>
