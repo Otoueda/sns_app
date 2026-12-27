@@ -61,7 +61,6 @@ def chat_room(request, user_id):
     if request.user == chat_partner:
         return redirect("chat")
 
-
     text = ""
     error = None
 
