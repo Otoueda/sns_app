@@ -74,6 +74,177 @@
     box-shadow: 0 0 0 4px rgba(91, 75, 224, 0.18);
 }
 
+/* タグ化で追加される隠し入力欄は表示しない */
+.post-form-section input[type="hidden"] {
+    display: none;
+}
+
+/* ハッシュタグ入力欄まわりをやわらかい枠でまとめる */
+.hashtag-field {
+    padding: 16px 16px 18px;
+    border: 1px solid rgba(91, 75, 224, 0.16);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fbfaff 0%, #f2f1fa 100%);
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.hashtag-field label {
+    margin-bottom: 2px;
+}
+
+/* 入力のしかたを伝える小さな説明 */
+.hashtag-hint {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* 入力欄と「タグ化」ボタンを横に並べる */
+.hashtag-input-row {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+/* 入力欄の左に「#」の目印を表示する */
+.hashtag-input-row::before {
+    content: "#";
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 1;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.hashtag-input-row input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    margin-top: 0;
+    padding-left: 34px;
+    background-color: var(--surface);
+}
+
+/* ハッシュタグをタグ化するボタン */
+#tag-button {
+    flex: 0 0 auto;
+    min-height: 50px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 6px 14px rgba(91, 75, 224, 0.28);
+    font-size: clamp(13px, 0.4vw + 11.5px, 15px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#tag-button:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(91, 75, 224, 0.4);
+    transform: translateY(-2px);
+}
+
+#tag-button:active {
+    box-shadow: 0 3px 8px rgba(91, 75, 224, 0.25);
+    transform: translateY(0) scale(0.97);
+}
+
+/* 追加されたハッシュタグを丸いラベルで並べる */
+#tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 140px;
+    margin-top: 14px;
+    padding-top: 12px;
+    overflow-y: auto;
+    border-top: 1px dashed rgba(91, 75, 224, 0.2);
+}
+
+/* タグがないときは追加場所を案内する */
+#tag-list:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(91, 75, 224, 0.25);
+    border-radius: 12px;
+    color: var(--muted);
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#tag-list:empty::before {
+    content: "追加したハッシュタグがここに表示されます";
+}
+
+#tag-list > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 5px 7px 5px 14px;
+    border: 1px solid rgba(91, 75, 224, 0.32);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+    box-shadow: 0 3px 8px rgba(36, 35, 60, 0.08);
+    font-size: clamp(13px, 0.4vw + 11.5px, 15px);
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* タグを消す「×」ボタン */
+#tag-list > span button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid rgba(91, 75, 224, 0.3);
+    border-radius: 50%;
+    color: var(--accent-dark);
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(36, 35, 60, 0.08);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#tag-list > span button:hover {
+    color: #ffffff;
+    border-color: var(--danger);
+    background-color: var(--danger);
+    box-shadow: 0 2px 6px rgba(179, 74, 85, 0.35);
+    transform: scale(1.1);
+}
+
+#tag-list > span button:active {
+    transform: scale(0.95);
+}
+
 .post-form-section .primary-button {
     align-self: flex-start;
     min-width: 190px;
@@ -87,13 +258,64 @@
         border-radius: 20px;
     }
 
+    .hashtag-field {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .hashtag-hint {
+        margin-bottom: 8px;
+        font-size: 11px;
+    }
+
+    .hashtag-input-row {
+        gap: 8px;
+    }
+
+    .hashtag-input-row::before {
+        left: 12px;
+        font-size: 16px;
+    }
+
+    .hashtag-input-row input {
+        padding-left: 28px;
+        padding-right: 10px;
+    }
+
+    #tag-button {
+        min-width: 72px;
+        padding: 0 12px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    #tag-list {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    #tag-list:empty {
+        margin-top: 10px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
     .post-form-section .primary-button {
         align-self: stretch;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .post-form-section input {
+    .post-form-section input,
+    #tag-button,
+    #tag-list > span button {
         transition: none;
+    }
+
+    #tag-button:hover,
+    #tag-button:active,
+    #tag-list > span button:hover,
+    #tag-list > span button:active {
+        transform: none;
     }
 }
