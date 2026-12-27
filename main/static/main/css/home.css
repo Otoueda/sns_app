@@ -110,15 +110,45 @@
 
 /* 新規投稿ボタン */
 .post-create {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     right: 28px;
     bottom: 96px;
     width: 62px;
     height: 62px;
+    padding: 0;
+    border-radius: 50%;
+    color: transparent;
+    text-decoration: none;
     background: linear-gradient(135deg, var(--accent), #8b7cf6);
     box-shadow: 0 10px 26px rgba(108, 92, 231, 0.45);
-    font-size: 32px;
-    font-weight: 500;
+    font-size: 0;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* 円の真ん中にプラスを描く */
+.post-create::before,
+.post-create::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 999px;
+    background-color: var(--surface);
+    transform: translate(-50%, -50%);
+}
+
+.post-create::before {
+    width: 26px;
+    height: 3px;
+}
+
+.post-create::after {
+    width: 3px;
+    height: 26px;
 }
 
 .post-create:hover {
@@ -181,7 +211,14 @@
         bottom: 80px;
         width: 54px;
         height: 54px;
-        font-size: 28px;
+    }
+
+    .post-create::before {
+        width: 22px;
+    }
+
+    .post-create::after {
+        height: 22px;
     }
 }
 

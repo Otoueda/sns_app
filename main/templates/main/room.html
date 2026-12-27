@@ -1,0 +1,22 @@
+{% extends "main/base.html"%}
+
+
+{% block extra_style %}
+<link rel="stylesheet" href="">
+{% endblock %}
+
+{% block content %}
+<div class="user1">
+    <ul class="user-list">
+        {% for friend in friends %}           
+            <li class="user-list__item">
+                <a href="{% url 'talk_room' friend.id %}" class="friends-list__link">
+                    <img src="">
+                    
+                    <div class="friends-list__username">{{friend.username}}</div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
