@@ -45,6 +45,11 @@ function displayHashtags() {
         const tagElement = document.createElement("span");
         tagElement.textContent = "#" + tag;
 
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = "hashtags";
+        hiddenInput.value = "tag";
+
         // 削除ボタン
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "×";
@@ -56,6 +61,7 @@ function displayHashtags() {
         });
 
         tagElement.appendChild(deleteButton);
+        tagElement.appendChild(hiddenInput);
         tagList.appendChild(tagElement);
     });
 }

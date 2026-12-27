@@ -20,13 +20,13 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        tag_input = request.POST.get("hashtag")
+        tag_inputs = request.POST.getlist("hashtags")
         post = Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
         )
-        if tag_input:
+        for tag_input in tag_inputs:
             hashtag, created = Hashtag.objects.get_or_create(
                 name=tag_input
             )
