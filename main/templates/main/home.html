@@ -32,5 +32,8 @@
 
 <div class="post-list">
 </div>
-<a href="{% url 'postform' %}" class="post-create">+</a>  {# 新しく追加 #}
+<a href="{% url 'postform' %}" class="post-create">
+    <span class="post-create-icon" aria-hidden="true">＋</span>
+    <span class="post-create-label">投稿する</span>
+</a>  {# 新しく追加 #}
 {% endblock %}

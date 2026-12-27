@@ -2,19 +2,37 @@
 
 /* アプリで使用する色のセット（CSS 変数） */
 :root {
-    --ink: #202028;
-    --muted: #777783;
-    --line: #e8e8ed;
+    --ink: #26253a;
+    --muted: #636279;
+    --line: #e3e2ec;
     --surface: #ffffff;
-    --background: #f7f7fa;
-    --accent: #6c5ce7;
-    --accent-dark: #5546d4;
-    --danger: #d94352;
-    --shadow: 0 8px 20px rgba(30, 28, 45, 0.35);
+    --background: #f4f4f8;
+    --accent: #625ba6;
+    --accent-dark: #4c4686;
+    --accent-soft: #ecebf4;
+    --pop: #cf8f7f;
+    --pop-dark: #b87a6a;
+    --gold: #dcc28c;
+    --accent-light: #a9a4c9;
+    --danger: #b34a55;
+    --radius: 16px;
+    --page-width: clamp(680px, 76vw, 1020px);
+    --shadow: 0 8px 22px rgba(36, 35, 60, 0.1);
+    --shadow-strong: 0 14px 32px rgba(36, 35, 60, 0.16);
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+/* 文字を選択したときの色 */
+::selection {
+    color: var(--ink);
+    background-color: #ffd9cc;
 }
 
 /* リンクや入力フォームの統一設定 */
@@ -29,24 +47,47 @@ textarea {
     font: inherit;
 }
 
+/* キーボード操作時のフォーカスをはっきり見せる */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
 /* ボタン */
 .primary-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 0 18px;
+    min-height: 48px;
+    padding: 0 26px;
     border: 0;
-    border-radius: 12px;
-    color: var(--surface);
-    background-color: var(--accent);
-    font-weight: 700;
+    border-radius: 999px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 8px 20px rgba(91, 75, 224, 0.35);
+    font-size: clamp(15px, 0.5vw + 12px, 17px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
+/* ホバーしてもボタンの色は変えず、浮き上がりだけで反応を伝える */
 .primary-button:hover {
-    background-color: var(--accent-dark);
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 12px 26px rgba(91, 75, 224, 0.45);
+    transform: translateY(-2px);
+}
+
+.primary-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 4px 12px rgba(91, 75, 224, 0.3);
 }
 
 /* フォームの入力欄 */
@@ -56,8 +97,8 @@ textarea {
 
 .form-field label {
     display: block;
-    margin-bottom: 7px;
-    font-size: 14px;
+    margin-bottom: 8px;
+    font-size: clamp(14px, 0.45vw + 12.5px, 17px);
     font-weight: 700;
 }
 
@@ -65,18 +106,25 @@ textarea {
 .form-field textarea {
     display: block;
     width: 100%;
-    min-height: 48px;
-    padding: 11px 13px;
-    border: 1px solid #d9d9e0;
-    border-radius: 12px;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 2px solid #d6d2ec;
+    border-radius: 14px;
     outline: none;
+    color: var(--ink);
     background: var(--surface);
-    transition: border-color 0.15s, box-shadow 0.15s;
+    font-size: clamp(16px, 0.35vw + 14.5px, 18px);
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.form-field input:hover,
+.form-field textarea:hover {
+    border-color: #b4acec;
 }
 
 .form-field input[type="file"] {
     padding: 9px;
-    background-color: #fafafd;
+    background-color: #faf9ff;
 }
 
 .form-field textarea {
@@ -86,22 +134,23 @@ textarea {
 .form-field input:focus,
 .form-field textarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.13);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(91, 75, 224, 0.18);
 }
 
 /* エラーメッセージ */
 .form-alert {
     margin-bottom: 20px;
-    padding: 12px 14px;
-    border: 1px solid var(--danger);
-    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(201, 48, 63, 0.35);
+    border-left: 6px solid var(--danger);
+    border-radius: 14px;
     color: var(--danger);
-    background: #fff2f3;
-    font-size: 13px;
-    font-weight: 650;
+    background: #fff3f4;
+    font-size: clamp(13px, 0.45vw + 11.5px, 16px);
+    font-weight: 700;
 }
 
 .form-alert p {
     margin: 0;
 }
-
