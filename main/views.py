@@ -20,7 +20,6 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        print(request.POST)
         tag_inputs = request.POST.getlist("hashtags")
         tag_list = []
         for tag_input in tag_inputs:
