@@ -4,14 +4,19 @@ from django.contrib.auth.models import AbstractUser
 class User(AbstractUser):
     pass
 
+class Hashtag(models.Model):
+    name = models.CharField(verbose_name="ハッシュタグ",max_length=20,unique=True)
+
 class Post(models.Model):
     text    = models.TextField(verbose_name="本文",max_length=200)
     image   = models.ImageField(verbose_name="投稿画像",upload_to="posts/")
     post_by = models.ForeignKey(User,on_delete=models.CASCADE,related_name="posts")
     post_at = models.DateTimeField(auto_now_add=True)
+    hashtag = models.ManyToManyField(Hashtag, verbose_name="ハッシュタグ", related_name="posts")
 
     class Meta:
         ordering = ["-post_at"]  # post_at の降順（新しい順）
+
 
 class ChatRoom(models.Model):
     user1 = models.ForeignKey(
