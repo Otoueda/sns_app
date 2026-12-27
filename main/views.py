@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from .models import User, Post, Like, ChatRoom, Chat, Comment
+from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag
 from django.urls import reverse
 from django.db.models import Count
 
@@ -20,13 +20,21 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        Post.objects.create(
+        print(request.POST)
+        tag_inputs = request.POST.getlist("hashtags")
+        tag_list = []
+        for tag_input in tag_inputs:
+            hashtag, _ = Hashtag.objects.get_or_create(
+                name=tag_input
+            )
+            tag_list.append(hashtag)
+        post = Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
-        )
-        return redirect("home")
-        
+        ).hashtag.set(tag_list)
+            
+        return redirect("home")   
 
     return render(request,"main/postform.html")
 
