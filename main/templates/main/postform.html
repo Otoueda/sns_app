@@ -14,6 +14,8 @@
         {% csrf_token %}
         <label for="image">画像<input type="file" name="image" accept="image/*" required></label>
         <label for="text">投稿文<input type="text" name="text" maxlength="200" required></label>
+        <label for="hashtag">ハッシュタグ<input type="text" name="hashtag" id="hashtag" maxlength="20"></label>
+        <button type="submit" name="tag_submit">タグ化</button>
         <button type="submit" class="primary-button">投稿する</button>
     </form>
 </section>
