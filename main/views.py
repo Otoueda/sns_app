@@ -46,17 +46,20 @@ def chat_room(request, user_id):
 
     chat_room = ChatRoom.objects.get_or_create(user1_id=user1_id, user2_id=user2_id)
 
+    if request.method == "POST":
+        text = request.POST.get("text")
+        Chat.objects.create(
+            content=text,
+            room=chat_room,
+            sent_by=request.user,
+        )
+        return redirect("chat_room", user_id=chat_partner.pk)
+
     context = {
             "chat_partner":chat_partner
     }
 
     return render(request,"main/room.html", context)
-
-    
-    user1 = ChatRoom.user1
-    user2 = ChatRoom.user2
-    
-    chat = Chat.objects.filter(room == chat_room)
     
     
     
