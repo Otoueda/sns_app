@@ -8,6 +8,51 @@
     gap: 30px;
 }
 
+/* 並び替えボタン（新しい順・いいね順・古い順） */
+.sort-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 24px;
+}
+
+.sort-tab {
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 1px solid rgba(98, 91, 166, 0.35);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background-color: var(--surface);
+    box-shadow: 0 3px 10px rgba(36, 27, 94, 0.06);
+    font-size: clamp(13px, 0.4vw + 12px, 15px);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sort-tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    box-shadow: 0 6px 14px rgba(98, 91, 166, 0.16);
+    transform: translateY(-2px);
+}
+
+.sort-tab:active {
+    transform: translateY(0);
+}
+
+/* 今選ばれている並び順 */
+.sort-tab.is-active,
+.sort-tab.is-active:hover {
+    border-color: transparent;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 6px 16px rgba(98, 91, 166, 0.35);
+}
+
 /* プロフィール */
 .account-profile {
     position: relative;
@@ -148,11 +193,25 @@
     .post-card {
         border-radius: 14px;
     }
+
+    .sort-tabs {
+        gap: 8px;
+    }
+
+    .sort-tab {
+        padding: 7px 14px;
+        font-size: 13px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .post-card,
-    .post-image {
+    .post-image,
+    .sort-tab {
         transition: none;
+    }
+
+    .sort-tab:hover {
+        transform: none;
     }
 }

@@ -207,4 +207,7 @@
     .post-create-label {
         font-size: 17px;
     }
+    .post-image-area {
+    cursor: pointer;
+    }
 }

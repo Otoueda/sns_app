@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-
+from django.db.models import Count
 from .models import User, Post, ChatRoom, Chat
 
 
@@ -20,12 +20,18 @@ def postform(request):
     return render(request,"main/postform.html")
 
 def user(request,user_id):
-    account_user=User.objects.get(id=user_id)
     account_user=get_object_or_404(User,id=user_id)
     posts=account_user.posts.all()
+    sort =request.GET.get("sort","new")
+    if sort == "old":
+        posts = posts.order_by("post_at")
+    else:
+        sort = "new"
+        posts = posts.order_by("-post_at")
     context={
         "account_user":account_user,
         "posts":posts,
+        "sort":sort,
     }
     return render(request,"main/user.html", context)
 

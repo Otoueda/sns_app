@@ -6,6 +6,7 @@
 (() => {
     const settingsButton = document.querySelector("#settings-button");
     const settingsMenu = document.querySelector("#settings-menu");
+    
     //設定ボタンを押すたびに、メニューの表示・非表示を切り替える
     settingsButton.addEventListener("click", () => {
         settingsMenu.hidden = !settingsMenu.hidden;
@@ -32,7 +33,6 @@
             settingsMenu.hidden = true;
         }
         if(!settingsMenu.contains(event.target)){
-            console.log("メニューの外側がクリックされました");
         }
     });
     //ダークモードを切り替える処理
@@ -53,4 +53,3 @@
         }
     });
 })();
-
