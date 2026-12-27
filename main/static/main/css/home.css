@@ -1,195 +1,202 @@
-/* ホーム画面の見た目 */
+/* ホーム画面の見た目（色やグラデーション） */
+/* 配置・サイズ・影・動きは common.css の元の設定を使う */
 
-/* 投稿一覧 */
+/* 背景色をほんのりベージュ（白色に近い色）にする */
+:root {
+    --background: #faf8f4;
+}
+
+/* 投稿一覧の間隔 */
 .post-list {
-    gap: 24px;
+    gap: 40px;
 }
 
-/* 投稿カード */
+/* 投稿カードをコンパクトな枠で囲む */
 .post-list .post-card {
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background-color: var(--surface);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 8%, transparent);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    animation: post-fade-in 0.35s ease;
-}
-
-.post-list .post-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 14%, transparent);
-}
-
-/* 投稿ヘッダー（画像を上、ユーザー名を下に並べる） */
-.post-list .post-header {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    margin: 0;
-    padding: 0;
-    border-bottom: 0;
-}
-
-/* 投稿画像 */
-.post-list .post-image {
-    display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 520px;
-    object-fit: cover;
-    background-color: var(--background);
-}
-
-/* 投稿者名 */
-.post-list .post-user {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 20px 0;
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-/* 投稿者名の左に丸いアイコンを追加 */
-.post-list .post-user::before {
-    content: "";
-    flex: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-/* 投稿の本文 */
-.post-list .post-caption {
-    padding: 8px 20px 20px;
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.8;
-    word-break: break-word;
-}
-
-/* 投稿がないときの表示 */
-.post-list .empty-posts {
-    padding: 52px 24px;
-    border: 2px dashed var(--line);
-    border-radius: 22px;
-    background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 14px 14px;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    border-radius: 14px;
+    background-color: var(--surface);
+    box-shadow: 0 4px 14px rgba(30, 28, 45, 0.08);
     text-align: center;
 }
 
-.post-list .empty-posts::before {
-    content: "📷";
-    display: flex;
+/* 投稿ヘッダーを中央にそろえる */
+.post-list .post-header {
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
-    font-size: 30px;
+    gap: 10px;
+    text-align: center;
 }
 
-.post-list .empty-posts h2 {
-    margin: 0 0 6px;
+/* 投稿画像を少し小さくして中央に表示（画像にも枠を付ける） */
+.post-list .post-image {
+    display: block;
+    min-width: 0;
+    max-width: 60%;
+    max-height: 40vh;
+    height: auto;
+    margin: 0 auto;
+    padding: 4px;
+    border: 1px solid rgba(108, 92, 231, 0.25);
+    border-radius: 12px;
+    background-color: var(--surface);
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+}
+
+/* 画像に触れたりマウスを乗せると少しズームする */
+.post-list .post-image:hover,
+.post-list .post-image:active {
+    transform: scale(1.05);
+}
+
+/* 投稿者名（太くして分かりやすく） */
+.post-list .post-user {
     color: var(--ink);
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 800;
 }
 
-.post-list .empty-posts p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
+/* 投稿の本文（軽い枠線付き・中央寄せ・25文字を超えたら改行） */
+.post-list .post-caption {
+    max-width: calc(25em + 22px);
+    margin: 0 auto;
+    padding: 8px 10px;
+    border: 1px solid rgba(108, 92, 231, 0.18);
+    border-radius: 10px;
+    background-color: var(--background);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.8;
+    text-align: center;
+    word-break: break-all;
+    overflow-wrap: anywhere;
 }
 
-/* 新規投稿ボタン */
+/* 投稿がないときの表示の色 */
+.post-list .empty-posts {
+    border-color: rgba(108, 92, 231, 0.25);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f1ff 100%);
+}
+
+/* 新規投稿ボタン（スクロールしても右下の同じ位置に固定） */
 .post-create {
-    right: 28px;
-    bottom: 96px;
-    width: 62px;
-    height: 62px;
-    background-color: var(--accent);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 40%, transparent);
-    font-size: 32px;
-    font-weight: 500;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    position: fixed;
+    left: calc(50% + 272px);
+    right: auto;
+    bottom: 112px;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    height: 56px;
+    padding: 3px 22px 0 16px;
+    border-radius: 28px;
+    font-size: 22px;
+    color: var(--surface);
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.45), 0 0 0 4px rgba(108, 92, 231, 0.15);
+    animation: post-button-pulse 2s ease-in-out 2;
+}
+
+/* ボタン内の「＋」アイコン */
+.post-create-icon {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--surface);
+    text-shadow: 0 1px 2px rgba(20, 18, 40, 0.4);
+}
+
+/* ボタン内の「投稿する」ラベル */
+.post-create-label {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--surface);
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 2px rgba(20, 18, 40, 0.4);
 }
 
 .post-create:hover {
-    background-color: var(--accent-dark);
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--accent-dark);
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.5), 0 0 0 4px rgba(108, 92, 231, 0.2);
 }
 
-.post-create:active {
-    transform: translateY(0) scale(0.98);
-}
-
-.post-create:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    outline-offset: 3px;
-}
-
-/* カードがふわっと表示されるアニメーション */
-@keyframes post-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
+/* ボタンに気づきやすくする動き */
+@keyframes post-button-pulse {
+    0%,
+    100% {
+        transform: scale(1);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+/* 動きを減らす設定のユーザーにはアニメーションやズームを無効にする */
+@media (prefers-reduced-motion: reduce) {
+    .post-create {
+        animation: none;
+    }
+
+    .post-list .post-image {
+        transition: none;
+    }
+
+    .post-list .post-image:hover,
+    .post-list .post-image:active {
+        transform: none;
+    }
+}
+
+/* 画面がせまいときは右下に固定する */
+@media (max-width: 860px) {
+    .post-create {
+        left: auto;
+        right: 16px;
+        bottom: 96px;
     }
 }
 
 /* スマートフォン向けの調整 */
 @media (max-width: 600px) {
     .post-list {
-        gap: 18px;
+        gap: 32px;
     }
 
     .post-list .post-card {
-        border-radius: 18px;
+        padding: 10px 12px 12px;
+        border-radius: 12px;
     }
 
     .post-list .post-image {
-        aspect-ratio: 4 / 3;
-    }
-
-    .post-list .post-user {
-        padding: 12px 16px 0;
-    }
-
-    .post-list .post-caption {
-        padding: 6px 16px 16px;
-        font-size: 14px;
-    }
-
-    .post-list .empty-posts {
-        padding: 40px 18px;
-        border-radius: 18px;
+        max-width: 65%;
+        max-height: 32vh;
     }
 
     .post-create {
-        right: 16px;
-        bottom: 80px;
-        width: 54px;
-        height: 54px;
-        font-size: 28px;
+        right: 32px;
+        bottom: 96px;
+        height: 52px;
+        padding: 3px 18px 0 13px;
+        border-radius: 26px;
+        font-size: 20px;
     }
-}
 
-/* 動きを減らす設定のユーザーにはアニメーションを無効にする */
-@media (prefers-reduced-motion: reduce) {
-    .post-list .post-card,
-    .post-create {
-        animation: none;
-        transition: none;
+    .post-create-icon {
+        font-size: 22px;
+    }
+
+    .post-create-label {
+        font-size: 17px;
     }
 }

@@ -11,7 +11,7 @@ def postform(request):
     if request.method == "POST":
         Post.objects.create(
             text=request.POST.get("text"),
-            image=request.POST.get("image"),
+            image=request.FILES.get("image"),
             post_by=request.user,
         )
         return render (request,"main/home.html")
@@ -30,7 +30,9 @@ def user(request,user_id):
     return render(request,"main/user.html", context)
 
 def chat(request):
-    return render(request,"main/chat.html")
+    friends = User.objects.exclude(id=request.user.id)
+    context = {"friends": friends}
+    return render(request,"main/chat.html",context)
 
 def room(request,room_id):
     return render(request,"main/room.html")
