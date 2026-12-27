@@ -2,9 +2,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from .models import User, Post, Like, ChatRoom, Chat
+from .models import User, Post, Like, ChatRoom, Chat, Comment
 from django.urls import reverse
 from django.db.models import Count
+
 
 def home(request):
     posts = Post.objects.all()
@@ -136,4 +137,16 @@ def user_search(request):
             }
         )
     return JsonResponse({"users":results})
+
+@login_required
+def comment(request, post_id):
+    post=get_object_or_404(Post,id=post_id)
+    comments = Comment.objects.filter(post=post)
+    context = {
+        "post": post,
+        "comments":comments,
+    }
+    print(context)
+    return render(request, "main/comment.html", context)
+
 
