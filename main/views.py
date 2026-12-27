@@ -2,7 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from.models import User, Post, Like, ChatRoom, Chat
+from .models import User, Post, Like, ChatRoom, Chat
+from django.urls import reverse
 
 
 def home(request):
@@ -45,14 +46,48 @@ def user(request,user_id):
     return render(request,"main/user.html", context)
 
 def chat(request):
+    keyword = request.GET.get("q", "").strip()
     friends = User.objects.exclude(id=request.user.id)
-    context = {"friends": friends}
+    if keyword:
+        friends = friends.filter(username__icontains=keyword)
+    context = {
+        "friends": friends,
+        "keyword":keyword,
+        }
     return render(request,"main/chat.html",context)
 
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
     if request.user == chat_partner:
         return redirect("chat")
+
+
+    text = ""
+    error = None
+
+    if request.method == "POST":
+        text = request.POST.get("text", "").strip()
+        if not text:
+            error = "チャットを入力してください。"
+        elif len(text) > 500:
+            error = "チャットが長すぎます。"
+        else:    
+            Chat.objects.create(
+                content=text,
+                room=chat_room,
+                sent_by=request.user,
+            )
+        return redirect("room", user_id=chat_partner.pk)
+
+    chats = chat_room.chats.all()
+    context = {
+        "chat_partner": chat_partner,
+        "chats": chats,
+        "text": text,
+        "error": error,
+    }
+
+    return render(request,"main/room.html", context)
 
 @login_required
 @require_POST
@@ -76,4 +111,20 @@ def like(request,post_id):
         )
     return redirect("home")
 
-# Create your views here.
+@login_required
+def user_search(request):
+    keyword = request.GET.get("q", "").strip()
+    friends = User.objects.exclude(id=request.user.id)
+    if keyword:
+        friends = friends.filter(username__icontains=keyword)
+
+    results = []
+
+    for user in friends:
+        results.append(
+            {
+                "username":user.username,
+                "url": reverse("room", args=[user.pk]), # reverse：urlを返してくれる
+            }
+        )
+    return JsonResponse({"users":results})
