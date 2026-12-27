@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="{% static 'main/css/home.css' %}">
 {% endblock %}
 
+{% block extra_js %}
+<script src="{% static 'main/js/relative_time.js' %}"></script>
+{% endblock %}
+
 {% block content %}
 <div class="post-list">
     {% for post in posts %}
@@ -15,6 +19,10 @@
                 <span class="post-user">
                     <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
                 </span>
+                {# ここから投稿日時を表示する部分を追加 #}
+                <time datetime="{{ post.post_at|date:'c' }}"class="relative-time">
+                    {{ post.post_at|date:"Y年n月j日 H:i" }}
+                </time>
 
                 {% if post.image %}
                     <img src="{{ post.image.url }}" alt="Post Image" class="post-image">
@@ -37,3 +45,4 @@
     <span class="post-create-label">投稿する</span>
 </a>  {# 新しく追加 #}
 {% endblock %}
+
