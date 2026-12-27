@@ -11,7 +11,7 @@ def postform(request):
     if request.method == "POST":
         Post.objects.create(
             text=request.POST.get("text"),
-            image=request.POST.get("image"),
+            image=request.FILES.get("image"),
             post_by=request.user,
         )
         return render (request,"main/home.html")
