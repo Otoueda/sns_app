@@ -85,6 +85,15 @@
     text-decoration: none;
 }
 
+/* 投稿日時（周りの文字になじむ控えめな表示） */
+.post-list .relative-time {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+}
+
 /* 投稿の本文（軽い枠線付き・中央寄せ・25文字を超えたら改行） */
 .post-list .post-caption {
     max-width: calc(25em + 22px);
