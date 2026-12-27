@@ -4,7 +4,8 @@ from.models import User, Post
 
 
 def home(request):
-    return render(request, "main/home.html")
+    posts = Post.objects.all()
+    return render(request, "main/home.html", {"posts": posts})
 
 def postform(request):
     if request.method == "POST":
