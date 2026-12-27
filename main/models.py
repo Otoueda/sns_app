@@ -74,6 +74,41 @@ class Like(models.Model):
                 ),
             ]
 
+class Comment(models.Model):
+    content=models.TextField(max_length=500)
+    chat_at = models.DateTimeField(auto_now_add=True)
+    sent_by = models.ForeignKey(
+            User,
+            on_delete=models.CASCADE,
+            related_name="comment"
+        )
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="comments"
+    )
+class Reply(models.Model):
+    child_message = models.ForeignKey(
+        Comment, related_name="reply_from_child_message", on_delete=models.CASCADE
+    )
+    parent_message = models.ForeignKey(
+        Comment, related_name="reply_from_parent_message", on_delete=models.CASCADE
+    )
+class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["post", "id"],
+                name="comment_post_id_uniq",
+            ),
+            models.CheckConstraint(
+                check=models.Q(parent__lt=models.F("id")),
+                name="comment_parent_before_child",
+            ),
+        ]
+    
+
+
+    
+
    
 
 
