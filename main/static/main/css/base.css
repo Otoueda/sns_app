@@ -68,3 +68,13 @@ body {
 .footer-nav a:hover {
     color: var(--accent);
 }
+:root.dark-mode {
+    color-scheme: dark;
+    --ink: #f2f2f5;
+    --muted: #aaaab5;
+    --line: #3a3a42;
+    --surface: #24242b;
+    --background: #181826;
+    --accent: #8b7cf6;
+    --accent-dark: #7665e8;
+}
