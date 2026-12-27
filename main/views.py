@@ -4,7 +4,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from .models import User, Post, Like, ChatRoom, Chat, Hashtag
 from django.urls import reverse
-
+from django.db.models import Count
 
 def home(request):
     posts = Post.objects.all()
@@ -35,7 +35,9 @@ def user(request,user_id):
     account_user=get_object_or_404(User,id=user_id)
     posts=account_user.posts.all()
     sort =request.GET.get("sort","new")
-    if sort == "old":
+    if sort == "popular":
+        posts = posts.order_by("-like_count", "-post_at")
+    elif sort == "old":
         posts = posts.order_by("post_at")
     else:
         sort = "new"
