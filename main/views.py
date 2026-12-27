@@ -1,8 +1,9 @@
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
-from django.shortcuts import render,redirect, get_object_or_404
 from django.views.decorators.http import require_POST
-from.models import User, Post, Like,ChatRoom, Chat
+from .models import User, Post, Like, ChatRoom, Chat
+from django.urls import reverse
 
 
 def home(request):
@@ -29,12 +30,18 @@ def postform(request):
     return render(request,"main/postform.html")
 
 def user(request,user_id):
-    account_user=User.objects.get(id=user_id)
     account_user=get_object_or_404(User,id=user_id)
     posts=account_user.posts.all()
+    sort =request.GET.get("sort","new")
+    if sort == "old":
+        posts = posts.order_by("post_at")
+    else:
+        sort = "new"
+        posts = posts.order_by("-post_at")
     context={
         "account_user":account_user,
         "posts":posts,
+        "sort":sort,
     }
     return render(request,"main/user.html", context)
 
