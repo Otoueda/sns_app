@@ -30,7 +30,8 @@
     font-weight: 700;
 }
 
-.post-form-section input {
+.post-form-section input,
+.post-form-section textarea {
     display: block;
     width: 100%;
     min-height: 48px;
@@ -44,12 +45,18 @@
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+.post-form-section textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
 .post-form-section input[type="file"] {
     padding: 9px;
     background-color: #fafafd;
 }
 
-.post-form-section input:focus {
+.post-form-section input:focus,
+.post-form-section textarea:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.13);
 }

@@ -1,28 +1,23 @@
 {% extends "main/base.html" %}
 {% load static %}
 
+{% block title %}チャット{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/chat.css' %}">
 {% endblock %}
 
-{% block header %}{% endblock %}
-
 {% block content %}
-    <ul class="chat-list">
+<h1 class="chat-list-title">チャット</h1>
+{% if friends %}
+<ul class="chat-list">
     {% for friend in friends %}
-        <!-- ユーザーがある場合の処理 -->
-        <li class="chat-list-item">
-            <a href="{% url 'room' friend.id %}" class="chat-list-link">
-                {{ friend.username }}
-            </a>
-        </li>
-        {% empty %}
-        <!-- ユーザーがない場合の処理 -->
-        <div class="chat-list-empty">ユーザーがいません</div>
-            
+    <li class="chat-list-item">
+        <a href="{% url 'room' friend.pk %}" class="chat-list-link">{{ friend.username }}</a>
+    </li>
     {% endfor %}
-    </ul>
+</ul>
+{% else %}
+<p class="chat-list-empty">他のユーザーがいません</p>
+{% endif %}
 {% endblock %}
-
-{% block footer %}{% endblock %}

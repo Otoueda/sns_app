@@ -1,5 +1,12 @@
 /* チャット一覧ページで使う CSS */
 
+/* 見出し */
+.chat-list-title {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
 /* 友だち一覧 */
 .chat-list {
     display: flex;
@@ -50,6 +57,7 @@
 
 /* ユーザーがいないときのメッセージ */
 .chat-list-empty {
+    margin: 0;
     padding: 36px 20px;
     border: 1px dashed var(--line);
     border-radius: 14px;
