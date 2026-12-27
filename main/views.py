@@ -32,6 +32,9 @@ def postform(request):
 def user(request,user_id):
     account_user=get_object_or_404(User,id=user_id)
     posts=account_user.posts.all()
+    posts = Post.objects.filter(post_by=account_user).annotate(
+        like_count=Count("likes")
+    )
     sort =request.GET.get("sort","new")
     if sort == "popular":
         posts = posts.order_by("-like_count", "-post_at")
