@@ -8,14 +8,14 @@
 
 /* 投稿一覧の間隔 */
 .post-list {
-    gap: 40px;
+    gap: 0;
 }
 
 /* 投稿カードをコンパクトな枠で囲む */
 .post-list .post-card {
     width: 100%;
     max-width: 480px;
-    margin: 0 auto;
+    margin: 0 auto 15px;
     padding: 12px 14px 14px;
     border: 1px solid rgba(108, 92, 231, 0.3);
     border-radius: 14px;
@@ -67,6 +67,14 @@
     background-color: rgba(108, 92, 231, 0.1);
     font-size: 16px;
     font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* 触れると投稿者名がふわっと浮かび上がる */
+.post-list .post-user:hover {
+    background-color: rgba(108, 92, 231, 0.18);
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.25);
+    transform: translateY(-3px);
 }
 
 .post-list .post-user a {
@@ -74,7 +82,7 @@
 }
 
 .post-list .post-user a:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* 投稿の本文（軽い枠線付き・中央寄せ・25文字を超えたら改行） */
@@ -123,6 +131,8 @@
 
 /* ボタン内の「＋」アイコン */
 .post-create-icon {
+    position: relative;
+    top: 5px;
     font-size: 24px;
     font-weight: 800;
     line-height: 1;
@@ -132,6 +142,8 @@
 
 /* ボタン内の「投稿する」ラベル */
 .post-create-label {
+    position: relative;
+    top: 5px;
     font-size: 18px;
     font-weight: 800;
     line-height: 1;
@@ -156,12 +168,17 @@
     }
 
     .post-create,
-    .post-list .post-image {
+    .post-list .post-image,
+    .post-list .post-user {
         transition: none;
     }
 
     .post-list .post-image:hover,
     .post-list .post-image:active {
+        transform: none;
+    }
+
+    .post-list .post-user:hover {
         transform: none;
     }
 }
@@ -178,7 +195,7 @@
 /* スマートフォン向けの調整 */
 @media (max-width: 600px) {
     .post-list {
-        gap: 32px;
+        gap: 0;
     }
 
     .post-list .post-card {
