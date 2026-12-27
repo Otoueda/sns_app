@@ -33,33 +33,3 @@
     </ul>
 {% endblock %}
 {% block footer %}{% endblock %}
-
-
-
-{% comment %} {% extends "main/base.html" %}
-{% load static %}
-
-{% block title %}チャット{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'main/css/chat_list.css' %}">
-{% endblock %}
-
-{% block content %}
-<section class="chat-list-section">
-    <h1>チャット</h1>
-
-    <form method="get" class="user-search-form">
-        <input type="search" name="q" value="{{ keyword }}" placeholder="ユーザー名で検索" aria-label="ユーザー名で検索">
-        <button type="submit" class="primary-button">検索</button>
-    </form>
-
-    <div class="chat-user-list">
-        {% for user in users %}
-            <a href="{% url 'chat_room' user.pk %}" class="chat-user">{{ user.username }}</a>
-        {% empty %}
-            <p class="empty-users">他のユーザーがいません</p>
-        {% endfor %}
-    </div>
-</section>
-{% endblock %} {% endcomment %}
