@@ -1,11 +1,13 @@
+<<<<<<< HEAD
 from django.shortcuts import get_object_or_404, render, redirect
 
 from .models import ChatRoom, Chat, User
 
 from django.shortcuts import render
+=======
+>>>>>>> ca42885 (途中)
 from django.shortcuts import render,redirect, get_object_or_404
-from.models import User, Post
-
+from.models import User, Post, ChatRoom, Chat
 
 def home(request):
     return render(request, "main/home.html")
