@@ -37,23 +37,32 @@ def chat(request):
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)
     if request.user == chat_partner:
-        return redirect("chat_list")
+        return redirect("chat")
 
     user1_id, user2_id = sorted([request.user.pk, chat_partner.pk])
 
-    chat_room = ChatRoom.objects.get_or_create(user1_id=user1_id, user2_id=user2_id)
+    chat_room, _ = ChatRoom.objects.get_or_create(user1_id=user1_id, user2_id=user2_id)
 
     if request.method == "POST":
-        text = request.POST.get("text")
-        Chat.objects.create(
-            content=text,
-            room=chat_room,
-            sent_by=request.user,
-        )
-        return redirect("chat_room", user_id=chat_partner.pk)
+        text = request.POST.get("text", "").strip()
+        if not text:
+            error = "チャットを入力してください。"
+        elif len(text) > 500:
+            error = "チャットが長すぎます。"
+        else:    
+            Chat.objects.create(
+                content=text,
+                room=chat_room,
+                sent_by=request.user,
+            )
+        return redirect("room", user_id=chat_partner.pk)
 
+    chats = chat_room.chats.all()
     context = {
-            "chat_partner":chat_partner
+        "chat_partner": chat_partner,
+        "chats": chats,
+        "text": text,
+        "error": error,
     }
 
     return render(request,"main/room.html", context)
