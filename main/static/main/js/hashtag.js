@@ -1,6 +1,4 @@
-console.log("hashtag.js 読み込み成功");
-
-const hashtagInput = document.getElementById("hashtag");
+const hashtagInput = document.querySelector("#hashtag");
 const tagButton = document.getElementById("tag-button");
 const tagList = document.getElementById("tag-list");
 
@@ -8,15 +6,14 @@ const tagList = document.getElementById("tag-list");
 let hashtags = [];
 
 // タグ化ボタンを押したときの処理
-tagButton.addEventListener("click", function() {
-
-    console.log("タグ化ボタンが押されました");
+tagButton.addEventListener("click", () => {
 
     // 入力された文字を取得
     const tag = hashtagInput.value.trim().replace(/^#+/, "");
 
     // 空欄なら何もしない
     if (tag === "") {
+        hashtagInput.value = "";
         return;
     }
 
@@ -48,14 +45,14 @@ function displayHashtags() {
         const hiddenInput = document.createElement("input");
         hiddenInput.type = "hidden";
         hiddenInput.name = "hashtags";
-        hiddenInput.value = "tag";
+        hiddenInput.value = tag;
 
         // 削除ボタン
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "×";
         deleteButton.type = "button";
 
-        deleteButton.addEventListener("click", function() {
+        deleteButton.addEventListener("click", () => {
             hashtags.splice(index, 1);
             displayHashtags();
         });

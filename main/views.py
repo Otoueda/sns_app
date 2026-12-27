@@ -20,17 +20,19 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
+        print(request.POST)
         tag_inputs = request.POST.getlist("hashtags")
+        tag_list = []
+        for tag_input in tag_inputs:
+            hashtag, _ = Hashtag.objects.get_or_create(
+                name=tag_input
+            )
+            tag_list.append(hashtag)
         post = Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
-        )
-        for tag_input in tag_inputs:
-            hashtag, created = Hashtag.objects.get_or_create(
-                name=tag_input
-            )
-            post.hashtag.add(hashtag)
+        ).hashtag.set(tag_list)
             
         return redirect("home")   
 
@@ -147,12 +149,18 @@ def user_search(request):
 @login_required
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
-    comments = Comment.objects.filter(post=post)
+    comments = Comment.objects.filter(post=post).order_by("chat_at")
+    if request.method == "POST":
+        content = request.POST["comment"]
+        Comment.objects.create(
+            content=content,
+            sent_by=request.user,
+            post=post,
+        )
     context = {
         "post": post,
         "comments":comments,
     }
-    print(context)
     return render(request, "main/comment.html", context)
 
 
