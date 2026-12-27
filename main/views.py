@@ -43,6 +43,9 @@ def chat_room(request, user_id):
 
     chat_room, _ = ChatRoom.objects.get_or_create(user1_id=user1_id, user2_id=user2_id)
 
+    text = ""
+    error = None
+
     if request.method == "POST":
         text = request.POST.get("text", "").strip()
         if not text:
