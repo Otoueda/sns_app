@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="{% static 'main/css/postform.css' %}">
 {% endblock %}
 
+{% block extra_js %}
+    <script src="{% static 'main/js/hashtag.js' %}"></script>
+{% endblock %}
+
 {% block content %}
 <section class="post-form-section">
     <h1>新しい投稿</h1>
@@ -15,7 +19,8 @@
         <label for="image">画像<input type="file" name="image" accept="image/*" required></label>
         <label for="text">投稿文<input type="text" name="text" maxlength="200" required></label>
         <label for="hashtag">ハッシュタグ<input type="text" name="hashtag" id="hashtag" maxlength="20"></label>
-        <button type="submit" name="tag_submit">タグ化</button>
+        <button type="button" id="tag-button">タグ化</button>
+        <div id="tag-list"></div>
         <button type="submit" class="primary-button">投稿する</button>
     </form>
 </section>

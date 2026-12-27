@@ -19,13 +19,14 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        tag_input=request.POST.get("hashtags", ""),
-        tag_names=tag_input.split("、")
-        tag_names=[tag.strip() for tag in tag_names],
+        tag_input=request.POST.get("hashtags", "")
         Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
+        )
+        Hashtag.objects.get_or_create(
+            hashtag=hashtag
         )
         return redirect("home")   
 
