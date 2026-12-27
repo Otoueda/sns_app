@@ -147,6 +147,30 @@ def user_search(request):
     return JsonResponse({"users":results})
 
 @login_required
+def hashtag_search(request):
+    keyword = request.GET.get("q", "").strip()
+
+    posts = Post.objects.all()
+
+    if keyword:
+        posts = posts.filter(hashtag_search__icontains=keyword)distinct()
+
+    liked_posts_ids = Like.objects.filter(
+        like_by=request.user
+    ).values_list("like_to_id", flat=True)
+
+    results = []
+
+    for hashtag_search in posts:
+        results.append(
+            {
+                "username":user.username,
+                "url": reverse("room", args=[user.pk]), # reverse：urlを返してくれる
+            }
+        )
+    return JsonResponse({"users":results})
+
+@login_required
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
     comments = Comment.objects.filter(post=post).order_by("chat_at")
