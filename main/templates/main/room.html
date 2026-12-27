@@ -10,10 +10,10 @@
 {% block content %}
 <section class="chat-room-section">
     <div class="chat-room-header">
-<<<<<<< HEAD
         <a href="{% url 'chat' %}">戻る</a>
         <h1>{{ chat_partner.username }}</h1>
     </div>
+
     <div class="chat-messages">
         {% for chat in chats %}
             <div class="chat-message{% if chat.sent_by == request.user %} my-message{% endif %}">
@@ -27,25 +27,17 @@
             <p class="empty-chats">まだメッセージがありません</p>
         {% endfor %}
     </div>
-     {% if error %}
+
+    {% if error %}
         <p class="form-alert">{{ error }}</p>
     {% endif %}
-=======
-        <a href="{% url "chat_list" %}">戻る</a>
-        <h1>{{ chat_partner.username }}</h1>
-    </div>
 
->>>>>>> 36e15fe (メッセージ保存まで)
     <form method="post" class="chat-room">
         {% csrf_token %}
-            <div>
-                <label for="text">メッセージ</label>
-<<<<<<< HEAD
-                <textarea id="text" name="text" maxlength="500" required>{{ text }}</textarea>
-=======
-                <textarea id="text" name="text" maxlength="500" required></textarea>
->>>>>>> 36e15fe (メッセージ保存まで)
-            </div>
+        <div>
+            <label for="text">メッセージ</label>
+            <textarea id="text" name="text" maxlength="500" required>{{ text }}</textarea>
+        </div>
         <button type="submit" class="primary-button">送信する</button>
     </form>
 </section>

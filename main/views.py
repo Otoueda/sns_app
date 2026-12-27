@@ -35,7 +35,9 @@ def user(request,user_id):
     return render(request,"main/user.html", context)
 
 def chat(request):
-    return render(request,"main/chat.html")
+    friends = User.objects.exclude(id=request.user.id)
+    context = {"friends": friends}
+    return render(request,"main/chat.html",context)
 
 def chat_room(request, user_id):
     chat_partner = get_object_or_404(User, pk=user_id)

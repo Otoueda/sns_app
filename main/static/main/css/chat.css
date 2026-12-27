@@ -1,0 +1,3 @@
+/* chat.html が読み込む CSS
+   chat_list.css の見た目を読み込む */
+@import url("chat_list.css");
