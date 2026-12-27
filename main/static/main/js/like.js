@@ -25,6 +25,7 @@
                 button.classList.toggle("is-liked", data.is_liked);
                 if (data.is_liked) {
                     button.textContent = "♥";
+                    button.classList.toggle("is-like-animating", true)
                 } else {
                     button.textContent = "♡";
                 }
@@ -34,6 +35,11 @@
                 alert("いいねに失敗しました。時間をおいてもう一度お試しください。");
             } finally { // 成功しても失敗しても最後に実行する
                 button.disabled = false;
+                setTimeout(() => {
+                    button.classList.toggle(
+                        "is-like-animating", false
+                    )
+                }, 3000)
             }
         });
     });

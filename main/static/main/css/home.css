@@ -142,7 +142,7 @@
     line-height: 1;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: color 0.2s ease, transform 0.15s ease, text-shadow 0.2s ease;
+    transition: color 0.2s ease, scale 0.2s ease, transform 0.15s ease, text-shadow 0.2s ease;
 }
 
 /* マウスを乗せるとハートが少し大きくなる */
@@ -156,8 +156,17 @@
     color: #e0245e;
     -webkit-text-fill-color: #e0245e;
     text-shadow: 0 0 12px rgba(224, 36, 94, 0.65), 0 0 22px rgba(255, 92, 138, 0.35);
-    transform: scale(1.12);
+    scale: 1.12;
+}
+
+/* いいね直後だけ付くアニメーション用のクラス */
+.like-button.is-liked.is-like-animating {
     animation: like-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* いいね済みのハートではホバーの拡大を重ねない */
+.like-button.is-liked:hover {
+    transform: none;
 }
 
 /* 押した瞬間はハートがぎゅっと小さくなる */
@@ -188,7 +197,7 @@
     pointer-events: none;
 }
 
-.like-button.is-liked::after {
+.like-button.is-liked.is-like-animating::after {
     animation: like-ripple 0.7s ease-out;
 }
 
@@ -206,7 +215,7 @@
     pointer-events: none;
 }
 
-.like-button.is-liked::before {
+.like-button.is-liked.is-like-animating::before {
     animation: like-sparkle 0.75s ease-out;
 }
 
@@ -219,31 +228,45 @@
     line-height: 1;
 }
 
-/* いいねしたときに数もぽんっと弾ませる */
+/* いいね済みのときの数の色 */
 .post-like:has(.like-button.is-liked) .like-count {
     color: #e0245e;
+}
+
+/* いいね直後だけ、数もぽんっと弾ませる */
+.post-like:has(.like-button.is-liked.is-like-animating) .like-count {
     animation: like-count-pop 0.55s ease-out;
 }
 
 /* いいねしたときにハートが大きく弾んで回転する */
 @keyframes like-pop {
     0% {
-        transform: scale(0.6) rotate(-15deg);
+        scale: 1;
+        rotate: 0deg;
+        filter: brightness(1);
+    }
+    15% {
+        scale: 0.6;
+        rotate: -15deg;
         filter: brightness(1.8);
     }
-    30% {
-        transform: scale(1.8) rotate(12deg);
+    38% {
+        scale: 1.8;
+        rotate: 12deg;
         filter: brightness(1.4);
         text-shadow: 0 0 24px rgba(255, 120, 160, 0.95), 0 0 44px rgba(255, 209, 102, 0.8);
     }
-    50% {
-        transform: scale(0.85) rotate(-8deg);
+    55% {
+        scale: 0.85;
+        rotate: -8deg;
     }
-    70% {
-        transform: scale(1.35) rotate(4deg);
+    72% {
+        scale: 1.35;
+        rotate: 4deg;
     }
     100% {
-        transform: scale(1.12) rotate(0deg);
+        scale: 1.12;
+        rotate: 0deg;
         filter: brightness(1);
         text-shadow: 0 0 12px rgba(224, 36, 94, 0.65), 0 0 22px rgba(255, 92, 138, 0.35);
     }
@@ -252,8 +275,11 @@
 /* 輪っかが外側へ大きく広がりながら消える */
 @keyframes like-ripple {
     0% {
-        opacity: 0.95;
+        opacity: 0;
         transform: scale(0.3);
+    }
+    15% {
+        opacity: 0.95;
     }
     60% {
         opacity: 0.7;
@@ -267,7 +293,7 @@
 /* きらめきが周りへ大きく飛び散りながら消える */
 @keyframes like-sparkle {
     0% {
-        opacity: 1;
+        opacity: 0;
         transform: scale(0.5);
         box-shadow:
             0 -10px 0 0 #ff5c8a,
@@ -277,6 +303,9 @@
             -7px 10px 0 0 #ffd166,
             -11px 4px 0 0 #ff8fb1,
             -10px -7px 0 0 #b388ff;
+    }
+    15% {
+        opacity: 1;
     }
     100% {
         opacity: 0;
@@ -385,14 +414,19 @@
     .like-button,
     .like-button:hover,
     .like-button:active,
-    .like-button.is-liked {
+    .like-button.is-liked,
+    .like-button.is-like-animating {
         animation: none;
+        scale: 1;
         transform: none;
     }
 
     .like-button.is-liked::before,
     .like-button.is-liked::after,
-    .post-like:has(.like-button.is-liked) .like-count {
+    .like-button.is-like-animating::before,
+    .like-button.is-like-animating::after,
+    .post-like:has(.like-button.is-liked) .like-count,
+    .post-like:has(.like-button.is-like-animating) .like-count {
         animation: none;
     }
 }
