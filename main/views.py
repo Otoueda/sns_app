@@ -3,8 +3,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.shortcuts import render,redirect, get_object_or_404
 from django.views.decorators.http import require_POST
-from.models import User, Post, Like
-
+from.models import User, Post, Like,ChatRoom, Chat
 
 
 def home(request):
@@ -16,7 +15,7 @@ def home(request):
         "posts" : posts,
         "liked_post_ids" : liked_post_ids
     }
-    return render(request, "main/home.html", {"posts": posts})
+    return render(request, "main/home.html", context)
 
 def postform(request):
     if request.method == "POST":
@@ -45,8 +44,10 @@ def chat(request):
     context = {"friends": friends}
     return render(request,"main/chat.html",context)
 
-def room(request,room_id):
-    return render(request,"main/room.html")
+def chat_room(request, user_id):
+    chat_partner = get_object_or_404(User, pk=user_id)
+    if request.user == chat_partner:
+        return redirect("chat")
 
 @login_required
 @require_POST

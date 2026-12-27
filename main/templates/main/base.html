@@ -12,6 +12,13 @@
     <body>
         <header class="site-header">
             <a href="{% url 'home' %}" class="site-logo">sample_sns</a>
+            <button type="button" class="settings-button" id="settings-button" id="settings-button">設定</button>
+            <div class="settings-menu" id="settings-menu" hidden>
+                <label class="theme-setting">
+                    <span>ダークモード</span>
+                    <input type="checkbox" id="theme-toggle">
+                </label>
+            </div>
         </header>
         <main class="site-main">
             {% block content %}{% endblock %}
@@ -23,6 +30,7 @@
                 <a href="{% url 'chat' %}">チャット</a>
             </nav>
         </footer>
+        <script src="{% static 'main/js/base.js' %}"></script>
         {% block extra_js %}{% endblock %}
     </body>
 </html>

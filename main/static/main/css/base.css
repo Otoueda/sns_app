@@ -8,63 +8,466 @@ body {
     margin: 0;
     color: var(--ink);
     background-color: var(--background);
+    background-image:
+        radial-gradient(circle at 10% -10%, rgba(98, 91, 166, 0.1), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(207, 143, 127, 0.08), transparent 38%);
+    background-attachment: fixed;
     font-family: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.7;
+    font-size: clamp(15px, 0.35vw + 13.5px, 16px);
+    line-height: 1.75;
+    letter-spacing: 0.01em;
 }
 
-/* ヘッダー */
+/* ヘッダー（画面上部に固定して、いつでもホームに戻れるように） */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
-    height: 64px;
-    padding: 0 24px;
-    border-bottom: 1px solid var(--line);
-    background-color: var(--surface);
+    gap: 16px;
+    min-height: 76px;
+    padding: 0 max(24px, calc((100% - var(--page-width)) / 2));
+    overflow: hidden;
+    background: linear-gradient(115deg, #2b2a45 0%, #464376 44%, #5a568e 100%);
+    box-shadow: 0 8px 24px rgba(35, 34, 60, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ヘッダーの背景に光と斜めのきらめきを追加 */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(220, 194, 140, 0.2), transparent 42%),
+        radial-gradient(circle at 8% 130%, rgba(207, 143, 127, 0.16), transparent 48%),
+        repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 22px);
+}
+
+/* ヘッダー下の金色のライン（ゆっくり流れる） */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pop), var(--gold), var(--accent-light), var(--gold), var(--pop));
+    background-size: 200% 100%;
+    animation: header-shine 9s linear infinite;
 }
 
 .site-logo {
-    color: var(--accent);
-    font-size: 20px;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px 9px 14px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3d3a63 0%, #2c2b46 100%);
+    box-shadow: 0 5px 14px rgba(25, 24, 45, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    font-size: clamp(18px, 1.2vw + 14px, 24px);
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
+/* ロゴの左に小さな“きらっと”した丸を追加 */
+.site-logo::before {
+    content: "";
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--pop));
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 0 8px rgba(220, 194, 140, 0.5);
+}
+
+/* ロゴの右に輝く星を追加 */
+.site-logo::after {
+    content: "✦";
+    margin-left: 2px;
+    color: var(--gold);
+    font-size: clamp(12px, 0.7vw + 10px, 16px);
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(220, 194, 140, 0.55);
+    animation: logo-twinkle 2.4s ease-in-out infinite;
+}
+
+/* ホバーしてもロゴの色は固定 */
 .site-logo:hover {
-    color: var(--accent-dark);
+    color: #ffffff;
+    border-color: var(--gold);
+    box-shadow: 0 8px 18px rgba(25, 24, 45, 0.35), 0 0 10px rgba(220, 194, 140, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 設定ボタン（ヘッダーのロゴやフッターに合わせた金色の枠線） */
+.settings-button {
+    position: relative;
+    z-index: 1;
+    padding: 7px 18px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    color: #ffffff;
+    background-color: #3d3a63;
+    box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
+    font-size: clamp(12px, 0.6vw + 10px, 15px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.settings-button:hover {
+    background-color: #4a4675;
+    box-shadow: 0 6px 14px rgba(220, 194, 140, 0.28);
+    transform: translateY(-2px);
+}
+
+.settings-button:focus-visible {
+    outline-color: var(--gold);
+    outline-offset: 3px;
+}
+
+/* 設定メニュー（ライトモードでも文字が読めるように） */
+.settings-menu {
+    position: relative;
+    z-index: 1;
+    padding: 7px 16px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    color: #ffffff;
+    background-color: #3d3a63;
+    box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
+    font-size: clamp(12px, 0.6vw + 10px, 15px);
+    font-weight: 800;
+}
+
+.theme-setting {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.theme-setting input {
+    accent-color: var(--gold);
+}
+
+.site-header a:focus-visible {
+    outline-color: var(--gold);
 }
 
 /* メイン領域（画面の残りを埋める） */
 .site-main {
     flex: 1;
     width: 100%;
-    max-width: 720px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: clamp(24px, 3.5vw, 48px) clamp(14px, 3vw, 28px) clamp(32px, 4.5vw, 56px);
 }
 
-/* フッター */
+/* フッター（透過なしの濃い色で、画面下部に固定） */
 .site-footer {
-    border-top: 1px solid var(--line);
-    background-color: var(--surface);
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 5px solid var(--gold);
+    background: linear-gradient(115deg, #2b2a45 0%, #444170 50%, #555183 100%);
+    box-shadow:
+        0 -8px 24px rgba(35, 34, 60, 0.32),
+        0 -2px 0 0 #e6d3ab,
+        inset 0 0 0 4px var(--gold),
+        inset 0 0 0 6px rgba(230, 211, 171, 0.3),
+        inset 0 10px 24px rgba(20, 19, 40, 0.2);
+}
+
+/* フッターの上に光るカラーのライン（金色の枠線の内側に重ねる） */
+.site-footer::before {
+    content: "";
+    display: block;
+    height: 3px;
+    margin: 0 10px;
+    background: linear-gradient(90deg, var(--pop), var(--gold), var(--accent-light), var(--gold), var(--pop));
+}
+
+/* フッターの背景に斜め模様とやわらかい光を追加 */
+.site-footer::after {
+    content: "";
+    position: absolute;
+    inset: 5px 0 0 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(220, 194, 140, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 100%, rgba(207, 143, 127, 0.12), transparent 48%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 16px);
 }
 
 /* フッターのナビゲーション */
 .footer-nav {
+    position: relative;
+    z-index: 1;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 28px;
-    max-width: 720px;
+    gap: 14px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 16px 20px;
+    padding: 15px clamp(8px, 2vw, 24px);
+}
+
+/* ナビゲーションの左右に金色の星飾りを追加 */
+.footer-nav::before,
+.footer-nav::after {
+    content: "✦";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.9em;
+    height: 1.9em;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    background-color: #3d3a63;
+    box-shadow: 0 0 8px rgba(220, 194, 140, 0.4), inset 0 0 0 2px rgba(230, 211, 171, 0.2);
+    font-size: clamp(15px, 0.7vw + 12px, 20px);
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(220, 194, 140, 0.55);
 }
 
 .footer-nav a {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 700;
-    transition: color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px 22px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    color: #ffffff;
+    background-color: #3d3a63;
+    box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
+    font-size: clamp(14px, 0.8vw + 11.5px, 19px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
+.footer-nav a::before {
+    font-size: 1.15em;
+    line-height: 1;
+}
+
+.footer-nav a:nth-child(1)::before {
+    content: "🏠";
+}
+
+.footer-nav a:nth-child(2)::before {
+    content: "👤";
+}
+
+.footer-nav a:nth-child(3)::before {
+    content: "💬";
+}
+
+/* ホバーしてもナビの色は固定し、浮き上がりと影で反応を伝える */
 .footer-nav a:hover {
-    color: var(--accent);
+    color: #ffffff;
+    border-color: var(--gold);
+    background-color: #3d3a63;
+    box-shadow: 0 6px 14px rgba(220, 194, 140, 0.28);
+    transform: translateY(-2px);
+}
+
+.footer-nav a:focus-visible {
+    outline-color: var(--gold);
+    outline-offset: 3px;
+}
+
+/* スマートフォン向けの調整 */
+@media (max-width: 600px) {
+    .site-header {
+        min-height: 60px;
+        padding: 0 16px;
+    }
+
+    .site-logo {
+        gap: 8px;
+        padding: 6px 14px 6px 10px;
+    }
+
+    .footer-nav {
+        gap: 3px;
+        padding: 8px 6px;
+    }
+
+    /* 狭い画面でも星飾りを表示し、少し小さくして並びやすくする */
+    .footer-nav::before,
+    .footer-nav::after {
+        width: 1.6em;
+        height: 1.6em;
+        font-size: 11px;
+    }
+
+    .site-footer {
+        border-top-width: 4px;
+        box-shadow:
+            0 -6px 18px rgba(35, 34, 60, 0.3),
+            inset 0 0 0 3px var(--gold),
+            inset 0 0 0 5px rgba(230, 211, 171, 0.28);
+    }
+
+    .footer-nav a {
+        gap: 3px;
+        min-height: 44px;
+        padding: 6px 6px;
+    }
+}
+
+/* ヘッダーのラインが流れるアニメーション */
+@keyframes header-shine {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 200% 0;
+    }
+}
+
+/* ロゴの星がまたたくアニメーション */
+@keyframes logo-twinkle {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.8) rotate(20deg);
+    }
+}
+
+/* 動きを減らす設定のユーザーには動きを控える */
+@media (prefers-reduced-motion: reduce) {
+    .site-header::after,
+    .site-logo::after {
+        animation: none;
+    }
+
+    .site-logo,
+    .footer-nav a,
+    .settings-button {
+        transition: none;
+    }
+}
+:root.dark-mode {
+    color-scheme: dark;
+    --ink: #ffffff;
+    --muted: #ffffff;
+    --line: #555564;
+    --surface: #24242b;
+    --background: #181826;
+    --accent: #8b7cf6;
+    --accent-dark: #7665e8;
+    --danger: #ffa3ad;
+}
+
+/* ダークモードでは文字を常に白色にする */
+:root.dark-mode,
+:root.dark-mode body,
+:root.dark-mode body * {
+    color: #ffffff !important;
+}
+
+:root.dark-mode input::placeholder,
+:root.dark-mode textarea::placeholder {
+    color: #ffffff !important;
+    opacity: 0.85;
+}
+
+/* ダークモードで黒く見えやすい入力欄や文字を明るくする */
+:root.dark-mode input:not([type="checkbox"]):not([type="radio"]),
+:root.dark-mode textarea,
+:root.dark-mode select {
+    color: var(--ink);
+    background-color: var(--surface);
+}
+
+:root.dark-mode input::placeholder,
+:root.dark-mode textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+:root.dark-mode ::selection {
+    color: #ffffff;
+    background-color: rgba(139, 124, 246, 0.55);
+}
+
+/* ダークモードで文字や入力欄を見やすくする調整 */
+:root.dark-mode .post-list .post-user {
+    color: #d6ceff;
+    background-color: rgba(139, 124, 246, 0.2);
+}
+
+:root.dark-mode .post-list .post-user:hover {
+    background-color: rgba(139, 124, 246, 0.32);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+:root.dark-mode .post-list .empty-posts,
+:root.dark-mode .post-empty,
+:root.dark-mode .account-profile {
+    border-color: rgba(139, 124, 246, 0.4);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+}
+
+:root.dark-mode .post-list .empty-posts p {
+    color: var(--muted);
+}
+
+:root.dark-mode .chat-list-link:hover {
+    color: #d6ceff;
+}
+
+:root.dark-mode .form-field input,
+:root.dark-mode .form-field textarea,
+:root.dark-mode .post-form-section input {
+    border-color: var(--line);
+    color: var(--ink);
+    background-color: var(--surface);
+}
+
+:root.dark-mode .form-field input[type="file"],
+:root.dark-mode .post-form-section input[type="file"] {
+    background-color: var(--background);
+}
+
+:root.dark-mode .form-field input:hover,
+:root.dark-mode .form-field textarea:hover,
+:root.dark-mode .post-form-section input:hover {
+    border-color: var(--accent);
+}
+
+:root.dark-mode .form-field input:focus,
+:root.dark-mode .form-field textarea:focus,
+:root.dark-mode .post-form-section input:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.25);
+}
+
+:root.dark-mode .form-alert {
+    border-color: rgba(255, 163, 173, 0.45);
+    background-color: rgba(255, 163, 173, 0.12);
 }
