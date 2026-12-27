@@ -1,11 +1,6 @@
 {% extends "main/base.html" %}
-{% load static %}
 
 {% block title %}{{ chat_partner.username }}さんとのチャット{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'main/css/room.css' %}">
-{% endblock %}
 
 {% block content %}
 <section class="chat-room-section">

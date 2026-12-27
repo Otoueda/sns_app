@@ -1,5 +1,65 @@
 /* アカウントページで使う CSS */
 
+/* ページ全体のレイアウト */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--background);
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface);
+}
+
+.site-logo {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.site-main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    background-color: var(--surface);
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 20px;
+}
+
+.footer-nav a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-nav a:hover {
+    color: var(--accent);
+}
+
 .account-page {
     display: flex;
     flex-direction: column;
@@ -34,7 +94,7 @@
 
 .post-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 14px;
 }
 
@@ -55,7 +115,6 @@
 
 .post-empty {
     grid-column: 1 / -1;
-    margin: 0;
     padding: 32px 20px;
     border: 1px dashed var(--line);
     border-radius: 14px;
@@ -66,6 +125,10 @@
 
 /* スマートフォン向けの調整 */
 @media (max-width: 600px) {
+    .site-main {
+        padding: 20px 14px;
+    }
+
     .account-profile {
         padding: 20px 16px;
     }
@@ -75,6 +138,7 @@
     }
 
     .post-grid {
-        gap: 6px;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
     }
 }

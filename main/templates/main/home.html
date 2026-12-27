@@ -12,18 +12,22 @@
     {% for post in posts %}
         <article class="post-card">
             <div class="post-header">
-                <a href="{% url 'user' post.post_by.pk %}" class="post-user">{{ post.post_by.username }}</a>
-                <time datetime="{{ post.post_at|date:'c' }}" class="post-time">{{ post.post_at|date:"Y年n月j日 H:i" }}</time>
+                <span class="post-user">
+                    <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
+                </span>
+                {% if post.image %}<img src="{{post.image.url}}" alt="Post Image" class="post-image">{% endif %}
             </div>
-            <img src="{{ post.image.url }}" alt="{{ post.post_by.username }}さんの投稿画像" class="post-image">
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
         </article>
     {% empty %}
         <section class="empty-posts">
-            <h2>まだ投稿がありません</h2>
-            <p>最初の写真を投稿してみましょう！</p>
+            <h2>とうこうない</h2>
+            <p>投稿しよう</p>
         </section>
     {% endfor %}
 </div>
-<a href="{% url 'postform' %}" class="post-create" aria-label="投稿する">+</a>
+
+<div class="post-list">
+</div>
+<a href="{% url 'postform' %}" class="post-create">+</a>  {# 新しく追加 #}
 {% endblock %}

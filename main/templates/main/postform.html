@@ -15,11 +15,11 @@
     {% endif %}
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        <div>
+        <div class="form-field">
             <label for="image">画像</label>
             <input type="file" id="image" name="image" accept="image/*" required>
         </div>
-        <div>
+        <div class="form-field">
             <label for="text">投稿文</label>
             <textarea id="text" name="text" maxlength="200" required>{{ text }}</textarea>
         </div>

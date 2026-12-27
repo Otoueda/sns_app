@@ -6,7 +6,7 @@ from .models import Chat, ChatRoom, Post, User
 
 @login_required
 def home(request):
-    posts = Post.objects.select_related("post_by")
+    posts = Post.objects.all()
     return render(request, "main/home.html", {"posts": posts})
 
 
@@ -52,7 +52,7 @@ def user(request, user_id):
 
 @login_required
 def chat(request):
-    friends = User.objects.exclude(pk=request.user.pk).order_by("username")
+    friends = User.objects.exclude(pk=request.user.pk)
     return render(request, "main/chat.html", {"friends": friends})
 
 
@@ -92,7 +92,7 @@ def room(request, user_id):
 
     context = {
         "chat_partner": chat_partner,
-        "chats": chat_room.chats.select_related("sent_by"),
+        "chats": chat_room.chats.order_by("chat_at"),
         "text": text,
         "error": error,
     }

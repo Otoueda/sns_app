@@ -1,11 +1,12 @@
 {% extends "main/base.html" %}
 {% load static %}
 
-{% block title %}{{ account_user.username }}のアカウント{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/account.css' %}">
 {% endblock %}
+
+{% block header %}{% endblock %}
 
 {% block content %}
 <section class="account-page">
@@ -17,13 +18,18 @@
         <h2 class="account-posts-title">投稿</h2>
         <div class="post-grid">
             {% for post in posts %}
+            <!-- 投稿がある場合の処理 -->
             <article class="post-card">
-                <img class="post-image" src="{{ post.image.url }}" alt="{{ account_user.username }}さんの投稿画像">
+                {% if post.image %}<img class="post-image" src="{{post.image.url}}">{% endif %}
             </article>
             {% empty %}
-            <p class="post-empty">まだ投稿がありません</p>
+            <!-- 投稿がない場合の処理 -->
+            <div class="post-empty">まだ投稿がありません</div>
+            
             {% endfor %}
         </div>
     </section>
 </section>
 {% endblock %}
+
+{% block footer %}{% endblock %}

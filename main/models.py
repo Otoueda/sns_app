@@ -53,9 +53,6 @@ class Chat(models.Model):
         related_name="chat"
     )
 
-    class Meta:
-        ordering = ["chat_at"]  # chat_at の昇順（古い順）
-
 
 class Like(models.Model):
     like_by = models.ForeignKey(
@@ -76,3 +73,9 @@ class Like(models.Model):
                     name="unique_like",
                 ),
             ]
+
+   
+
+
+
+
