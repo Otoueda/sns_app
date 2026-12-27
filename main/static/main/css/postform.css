@@ -1,72 +1,99 @@
 /* 投稿フォームの見た目 */
 
 .post-form-section {
-    max-width: 560px;
+    position: relative;
+    overflow: hidden;
+    max-width: clamp(480px, 62vw, 660px);
     margin: 24px auto;
-    padding: 28px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
+    padding: 36px 30px 30px;
+    border: 1px solid rgba(91, 75, 224, 0.16);
+    border-radius: 24px;
     background: var(--surface);
-    box-shadow: 0 8px 24px rgba(30, 28, 45, 0.08);
+    box-shadow: var(--shadow);
+}
+
+/* カードの上にアクセントの帯を追加 */
+.post-form-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, var(--accent), var(--pop), var(--gold));
 }
 
 .post-form-section h1 {
-    margin: 0 0 22px;
+    margin: 0 0 24px;
     color: var(--ink);
-    font-size: 24px;
+    font-size: clamp(21px, 1.8vw + 14px, 30px);
     font-weight: 800;
+    letter-spacing: 0.02em;
 }
 
 .post-form-section form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
 }
 
 .post-form-section label {
     display: block;
     color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
+    font-size: clamp(14px, 0.45vw + 12.5px, 17px);
+    font-weight: 800;
 }
 
 .post-form-section input {
     display: block;
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
     margin-top: 8px;
-    padding: 11px 13px;
-    border: 1px solid #d9d9e0;
-    border-radius: 12px;
+    padding: 12px 14px;
+    border: 2px solid #d6d2ec;
+    border-radius: 14px;
     outline: none;
     color: var(--ink);
-    background: var(--surface);
-    transition: border-color 0.15s, box-shadow 0.15s;
+    background: #fbfaff;
+    font-size: clamp(16px, 0.35vw + 14.5px, 18px);
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.post-form-section input:hover {
+    border-color: #b4acec;
 }
 
 .post-form-section input[type="file"] {
     padding: 9px;
-    background-color: #fafafd;
+    background-color: #faf9ff;
 }
 
 .post-form-section input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.13);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(91, 75, 224, 0.18);
 }
 
 .post-form-section .primary-button {
     align-self: flex-start;
-    min-width: 160px;
+    min-width: 190px;
     margin-top: 6px;
 }
 
 @media (max-width: 600px) {
     .post-form-section {
         margin: 12px auto;
-        padding: 20px;
+        padding: 28px 20px 22px;
+        border-radius: 20px;
     }
 
     .post-form-section .primary-button {
         align-self: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-form-section input {
+        transition: none;
     }
 }
