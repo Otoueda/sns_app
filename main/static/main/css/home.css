@@ -56,11 +56,25 @@
     transform: scale(1.05);
 }
 
-/* 投稿者名（太くして分かりやすく） */
+/* 投稿者名（淡い紫のラベルで分かりやすく） */
 .post-list .post-user {
-    color: var(--ink);
-    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background-color: rgba(108, 92, 231, 0.1);
+    font-size: 16px;
     font-weight: 800;
+}
+
+.post-list .post-user a {
+    color: inherit;
+}
+
+.post-list .post-user a:hover {
+    text-decoration: underline;
 }
 
 /* 投稿の本文（軽い枠線付き・中央寄せ・25文字を超えたら改行） */
@@ -85,7 +99,7 @@
     background: linear-gradient(180deg, #ffffff 0%, #f3f1ff 100%);
 }
 
-/* 新規投稿ボタン（スクロールしても右下の同じ位置に固定） */
+/* 新規投稿ボタン（紫グラデーションの丸いボタン） */
 .post-create {
     position: fixed;
     left: calc(50% + 272px);
@@ -104,7 +118,7 @@
     white-space: nowrap;
     background: linear-gradient(135deg, var(--accent-dark), var(--accent));
     box-shadow: 0 8px 20px rgba(108, 92, 231, 0.45), 0 0 0 4px rgba(108, 92, 231, 0.15);
-    animation: post-button-pulse 2s ease-in-out 2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 /* ボタン内の「＋」アイコン */
@@ -126,28 +140,22 @@
     text-shadow: 0 1px 2px rgba(20, 18, 40, 0.4);
 }
 
-.post-create:hover {
+/* 触れると少し上に浮く */
+.post-create:hover,
+.post-create:active {
     background: var(--accent-dark);
     box-shadow: 0 10px 24px rgba(108, 92, 231, 0.5), 0 0 0 4px rgba(108, 92, 231, 0.2);
+    transform: translateY(-4px);
 }
 
-/* ボタンに気づきやすくする動き */
-@keyframes post-button-pulse {
-    0%,
-    100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.06);
-    }
-}
-
-/* 動きを減らす設定のユーザーにはアニメーションやズームを無効にする */
+/* 動きを減らす設定のユーザーにはホバーの動きやズームを無効にする */
 @media (prefers-reduced-motion: reduce) {
-    .post-create {
-        animation: none;
+    .post-create:hover,
+    .post-create:active {
+        transform: none;
     }
 
+    .post-create,
     .post-list .post-image {
         transition: none;
     }
