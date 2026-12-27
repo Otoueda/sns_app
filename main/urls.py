@@ -7,5 +7,5 @@ urlpatterns = [
     path("postform",views.postform,name="postform"),
     path("user/<int:user_id>",views.user,name="user"),
     path("chat",views.chat,name="chat"),
-    path("room/<int:room_id>",views.room,name="room"),
+    path("room/<int:room_id>",views.chat_room,name="room"),
 ]
