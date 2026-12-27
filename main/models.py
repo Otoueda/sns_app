@@ -3,7 +3,6 @@ from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
     pass
-
 class Post(models.Model):
     text    = models.TextField(verbose_name="本文",max_length=200)
     image   = models.ImageField(verbose_name="投稿画像",upload_to="posts/")

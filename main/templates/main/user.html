@@ -4,20 +4,11 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/account.css' %}">
-<link rel="stylesheet" href="{% static 'main/css/image_expand.css' %}">
 {% endblock %}
-{% block extra_js%}
-<script src="{% static 'main/js/account.js' %}" ></script>
-<script src="{% static 'main/js/image_expand.js' %}"></script>
-{% endblock %}
+
 {% block header %}{% endblock %}
 
 {% block content %}
-<div class="sort-tabs">
-        <button type="button" class="sort-tab{% if sort == 'new' %} is-active{% endif %}" data-sort="new">新しい順</button>
-        <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">いいね順</button>
-        <button type="button" class="sort-tab{% if sort == 'old' %} is-active{% endif %}" data-sort="old">古い順</button>
-</div>
 <section class="account-page">
     <div class="account-profile">
         <h1 class="account-name">{{ account_user.username }}</h1>
@@ -40,4 +31,5 @@
     </section>
 </section>
 {% endblock %}
+
 {% block footer %}{% endblock %}

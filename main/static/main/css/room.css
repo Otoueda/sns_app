@@ -13,6 +13,7 @@
     margin: 0 auto;
 }
 
+
 /* チャット相手の名前と戻るリンクを載せたヘッダーカード */
 .chat-room-header {
     position: relative;
@@ -231,6 +232,7 @@
         min-height: 360px;
         margin: 0 auto;
     }
+
 
     .chat-room-header {
         gap: 10px 12px;
