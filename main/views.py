@@ -14,7 +14,7 @@ def postform(request):
             image=request.FILES.get("image"),
             post_by=request.user,
         )
-        return render (request,"main/home.html")
+        return redirect("home")
         
 
     return render(request,"main/postform.html")
