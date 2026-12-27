@@ -1,0 +1,7 @@
+<h1>username</h1>
+ <form action="{% url  post_id %}" method="POST">
+    {% csrf_token %}
+    <label>メッセージ<print tapy="text"></label>
+    <label>送信する<input type="submit"></label>
+    <a href="{% url 'home' %}">戻る</a>
+</form>
