@@ -33,6 +33,7 @@
                     {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
                 </button>
                 <span class="like-count">{{ post.likes.count }}</span>
+                <a href="{% url 'comment' post.pk %}">コメントへ</a>
             </form>
         </article>
     {% empty %}
