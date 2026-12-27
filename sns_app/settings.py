@@ -127,3 +127,6 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 AUTH_USER_MODEL = "main.User"
+
+# ログインしていないときは、管理者サイトのログイン画面に移動する
+LOGIN_URL = "admin:login"

@@ -15,7 +15,7 @@
                 <span class="post-user">
                     <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
                 </span>
-                <img src="{{post.image.url}}" alt="Post Image" class="post-image">
+                {% if post.image %}<img src="{{post.image.url}}" alt="Post Image" class="post-image">{% endif %}
             </div>
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
         </article>

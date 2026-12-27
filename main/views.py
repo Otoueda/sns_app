@@ -1,40 +1,99 @@
-from django.shortcuts import render
-from django.shortcuts import render,redirect, get_object_or_404
-from.models import User, Post
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .models import Chat, ChatRoom, Post, User
 
 
+@login_required
 def home(request):
     posts = Post.objects.all()
     return render(request, "main/home.html", {"posts": posts})
 
+
+@login_required
 def postform(request):
+    text = ""
+    error = None
+
     if request.method == "POST":
-        Post.objects.create(
-            text=request.POST.get("text"),
-            image=request.FILES.get("image"),
-            post_by=request.user,
-        )
-        return redirect("home")
-        
+        text = request.POST.get("text", "").strip()
+        image = request.FILES.get("image")
 
-    return render(request,"main/postform.html")
+        if not image:
+            error = "投稿には画像が必要です"
+        elif not text:
+            error = "投稿文を入力してください"
+        elif len(text) > 200:
+            error = "投稿文は200文字以内で入力してください"
+        else:
+            Post.objects.create(
+                text=text,
+                image=image,
+                post_by=request.user,
+            )
+            return redirect("home")
 
-def user(request,user_id):
-    account_user=User.objects.get(id=user_id)
-    account_user=get_object_or_404(User,id=user_id)
-    posts=account_user.posts.all()
-    context={
-        "account_user":account_user,
-        "posts":posts,
+    context = {
+        "text": text,
+        "error": error,
     }
-    return render(request,"main/user.html", context)
+    return render(request, "main/postform.html", context)
 
+
+@login_required
+def user(request, user_id):
+    account_user = get_object_or_404(User, pk=user_id)
+    context = {
+        "account_user": account_user,
+        "posts": account_user.posts.all(),
+    }
+    return render(request, "main/user.html", context)
+
+
+@login_required
 def chat(request):
-    friends = User.objects.exclude(id=request.user.id)
-    context = {"friends": friends}
-    return render(request,"main/chat.html",context)
+    friends = User.objects.exclude(pk=request.user.pk)
+    return render(request, "main/chat.html", {"friends": friends})
 
-def room(request,room_id):
-    return render(request,"main/room.html")
 
-# Create your views here.
+@login_required
+def room(request, user_id):
+    chat_partner = get_object_or_404(User, pk=user_id)
+
+    # 自分自身とのチャットルームは作らない
+    if chat_partner == request.user:
+        return redirect("chat")
+
+    # ChatRoom の制約に合わせて、id の小さい方を user1 にする
+    user1_id, user2_id = sorted([request.user.pk, chat_partner.pk])
+    # チャットルームがあれば取得し、なければ作成する
+    chat_room, _ = ChatRoom.objects.get_or_create(
+        user1_id=user1_id,
+        user2_id=user2_id,
+    )
+
+    text = ""
+    error = None
+
+    if request.method == "POST":
+        text = request.POST.get("text", "").strip()
+
+        if not text:
+            error = "チャットを入力してください"
+        elif len(text) > 500:
+            error = "チャットが長すぎます"
+        else:
+            Chat.objects.create(
+                content=text,
+                room=chat_room,
+                sent_by=request.user,
+            )
+            return redirect("room", user_id=chat_partner.pk)
+
+    context = {
+        "chat_partner": chat_partner,
+        "chats": chat_room.chats.order_by("chat_at"),
+        "text": text,
+        "error": error,
+    }
+    return render(request, "main/room.html", context)
