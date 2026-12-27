@@ -1,28 +1,35 @@
 {% extends "main/base.html" %}
 {% load static %}
 
+{% block title %}チャット{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/chat.css' %}">
 {% endblock %}
 
-{% block header %}{% endblock %}
+{% block extra_js %}
+<script src="{% static "main/js/user_search.js" %}"></script>
+{% endblock  %}
 
 {% block content %}
-    <ul class="chat-list">
+    <form method="get" class="user-search-form" id="user-search-form" data-search-url="{% url "user_search" %}">
+        <input type="search" name="q" value="{{ keyword }}" placeholder="ユーザー名で検索" aria-label="ユーザー名で検索">
+        <button type="submit" class="primary-button">検索</button>
+    </form>
+    <ul class="chat-list" id="chat-user-list">
     {% for friend in friends %}
-        <!-- ユーザーがある場合の処理 -->
         <li class="chat-list-item">
             <a href="{% url 'room' friend.id %}" class="chat-list-link">
                 {{ friend.username }}
             </a>
         </li>
         {% empty %}
-        <!-- ユーザーがない場合の処理 -->
-        <div class="chat-list-empty">ユーザーがいません</div>
-            
+        {% if keyword %}
+            <p class="empty-users">当てはまるユーザーがいません</p>        
+        {% else %}
+            <p class="empty-users">ユーザーがいません</p>
+        {% endif %}
     {% endfor %}
     </ul>
 {% endblock %}
-
 {% block footer %}{% endblock %}

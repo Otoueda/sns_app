@@ -3,10 +3,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("home",views.home,name="home"),
-    path("postform",views.postform,name="postform"),
+    path("home/",views.home,name="home"),
+    path("postform/",views.postform,name="postform"),
     path("user/<int:user_id>",views.user,name="user"),
-    path("chat",views.chat,name="chat"),
+    path("chat/",views.chat,name="chat"),
+    # 検索用のURL（アクセスすると検索結果が返ってくる）
+    path("chat/search/", views.user_search, name="user_search"),
     path('post/<int:post_id>/like', views.like, name='like'),
     path("room/<int:user_id>",views.chat_room,name="room"),
 ]
