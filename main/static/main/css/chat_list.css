@@ -144,3 +144,19 @@
         transition: none;
     }
 }
+
+/* ダークモードでも検索欄の文字が見えるように背景を暗くする */
+:root.dark-mode .user-search-form input[type="search"] {
+    border-color: var(--line);
+    background-color: var(--surface);
+}
+
+:root.dark-mode .user-search-form input[type="search"]:hover {
+    border-color: var(--accent);
+}
+
+:root.dark-mode .user-search-form input[type="search"]:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.25);
+}
