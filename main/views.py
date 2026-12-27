@@ -19,15 +19,18 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        tag_input=request.POST.get("hashtags", "")
-        Post.objects.create(
+        tag_input = request.POST.get("hashtag")
+        post = Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
         )
-        Hashtag.objects.get_or_create(
-            hashtag=hashtag
-        )
+        if tag_input:
+            hashtag, created = Hashtag.objects.get_or_create(
+                name=tag_input
+            )
+            post.hashtag.add(hashtag)
+            
         return redirect("home")   
 
     return render(request,"main/postform.html")
@@ -35,6 +38,9 @@ def postform(request):
 def user(request,user_id):
     account_user=get_object_or_404(User,id=user_id)
     posts=account_user.posts.all()
+    posts = Post.objects.filter(post_by=account_user).annotate(
+        like_count=Count("likes")
+    )
     sort =request.GET.get("sort","new")
     if sort == "popular":
         posts = posts.order_by("-like_count", "-post_at")
