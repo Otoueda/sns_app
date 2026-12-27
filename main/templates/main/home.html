@@ -1,6 +1,12 @@
-
 {% extends "main/base.html" %}
+{% load static %}
+
 {% block title %}ホーム{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/home.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="post-list">
     {% for post in posts %}
@@ -9,9 +15,11 @@
                 <span class="post-user">
                     <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
                 </span>
+
                 {% if post.image %}
                     <img src="{{ post.image.url }}" alt="Post Image" class="post-image">
                 {% endif %}
+                <img src="{{post.image.url}}" alt="Post Image" class="post-image">
             </div>
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
         </article>
@@ -22,5 +30,8 @@
         </section>
     {% endfor %}
 </div>
-{% endblock %}
 
+<div class="post-list">
+</div>
+<a href="{% url 'postform' %}" class="post-create">+</a>  {# 新しく追加 #}
+{% endblock %}
