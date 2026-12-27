@@ -141,12 +141,18 @@ def user_search(request):
 @login_required
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
-    comments = Comment.objects.filter(post=post)
+    comments = Comment.objects.filter(post=post).order_by("chat_at")
+    if request.method == "POST":
+        content = request.POST["comment"]
+        Comment.objects.create(
+            content=content,
+            sent_by=request.user,
+            post=post,
+        )
     context = {
         "post": post,
         "comments":comments,
     }
-    print(context)
     return render(request, "main/comment.html", context)
 
 
