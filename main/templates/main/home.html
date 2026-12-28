@@ -15,7 +15,7 @@
 
 {% block content %}
 <form method="get" class="hashtag-search-form" id="hashtag-search-form" data-search-url="{% url 'hashtag_search' %}">
-    <input type="search" name="q" value="{{ keyword }}" placeholder="ハッシュタグでで検索" aria-label="ハッシュタグで検索">
+    <input type="search" name="q" value="{{ keyword }}" placeholder="ハッシュタグで検索" aria-label="ハッシュタグで検索">
     <button type="submit" class="primary-button">検索</button>
 </form>
 <form id="csrf-token-form" hidden>
