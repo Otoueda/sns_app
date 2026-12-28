@@ -209,7 +209,7 @@ def bookmark(request, post_id):
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         return JsonResponse(
             {
-                "is_liked": is_bookmarked,
+                "is_bookmarked": is_bookmarked,
             }
         )
     return redirect("home")

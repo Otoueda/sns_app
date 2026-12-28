@@ -556,22 +556,22 @@
     }
     15% {
         scale: 0.6;
-        rotate: -20deg;
+        rotate: -15deg;
         filter: brightness(1.8);
     }
     38% {
         scale: 1.8;
-        rotate: 18deg;
+        rotate: 12deg;
         filter: brightness(1.4);
-        text-shadow: 0 0 24px rgba(255, 214, 102, 0.95), 0 0 44px rgba(242, 183, 5, 0.85);
+        text-shadow: 0 0 24px rgba(255, 224, 130, 0.95), 0 0 44px rgba(242, 183, 5, 0.85);
     }
     55% {
         scale: 0.85;
-        rotate: -10deg;
+        rotate: -8deg;
     }
     72% {
         scale: 1.35;
-        rotate: 5deg;
+        rotate: 4deg;
     }
     100% {
         scale: 1.12;
@@ -599,19 +599,19 @@
     }
 }
 
-/* きらめきが周りへ大きく飛び散りながら消える */
+/* きらめきが周りへカラフルに飛び散りながら消える */
 @keyframes bookmark-sparkle {
     0% {
         opacity: 0;
         transform: scale(0.5);
         box-shadow:
-            0 -10px 0 0 #ffd166,
-            10px -7px 0 0 #ffecb3,
-            11px 4px 0 0 #f2b705,
-            6px 10px 0 0 #ffa726,
-            -7px 10px 0 0 #ffecb3,
-            -11px 4px 0 0 #ffd166,
-            -10px -7px 0 0 #ffa726;
+            0 -10px 0 0 #ff5c8a,
+            10px -7px 0 0 #ffd166,
+            11px 4px 0 0 #ff8fb1,
+            6px 10px 0 0 #b388ff,
+            -7px 10px 0 0 #ffd166,
+            -11px 4px 0 0 #ff8fb1,
+            -10px -7px 0 0 #b388ff;
     }
     15% {
         opacity: 1;
@@ -620,13 +620,13 @@
         opacity: 0;
         transform: scale(1);
         box-shadow:
-            0 -42px 0 0 #ffd166,
-            46px -30px 0 0 #ffecb3,
-            48px 18px 0 0 #f2b705,
-            28px 44px 0 0 #ffa726,
-            -30px 44px 0 0 #ffecb3,
-            -48px 18px 0 0 #ffd166,
-            -46px -30px 0 0 #ffa726;
+            0 -42px 0 0 #ff5c8a,
+            46px -30px 0 0 #ffd166,
+            48px 18px 0 0 #ff8fb1,
+            28px 44px 0 0 #b388ff,
+            -30px 44px 0 0 #ffd166,
+            -48px 18px 0 0 #ff8fb1,
+            -46px -30px 0 0 #b388ff;
     }
 }
 
