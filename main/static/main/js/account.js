@@ -1,6 +1,5 @@
 (() => {
     const sortTabs = document.querySelectorAll(".sort-tab");
-    const url = "{% url'home' %}"
     sortTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
             // data-sort 属性の値（new / popular / old）を取り出す
