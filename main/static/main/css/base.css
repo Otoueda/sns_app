@@ -106,20 +106,38 @@ body {
     transform: translateY(-2px);
 }
 
-/* 設定ボタンはフッターナビの中でチャットボタンの隣に並べる */
+/* 設定ボタン（ヘッダーのロゴやフッターに合わせた金色の枠線） */
+.settings-button {
+    position: relative;
+    z-index: 1;
+    padding: 7px 18px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    color: #ffffff;
+    background-color: #3d3a63;
+    box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
+    font-size: clamp(12px, 0.6vw + 10px, 15px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
 
-/* ダークモードのメニュー
-   設定ボタンを押すと、本文を動かさずに左側へ重ねて表示する */
+.settings-button:hover {
+    background-color: #4a4675;
+    box-shadow: 0 6px 14px rgba(220, 194, 140, 0.28);
+    transform: translateY(-2px);
+}
+
+.settings-button:focus-visible {
+    outline-color: var(--gold);
+    outline-offset: 3px;
+}
+
+/* 設定メニュー（ライトモードでも文字が読めるように） */
 .settings-menu {
-    position: fixed;
-    top: 92px;
-    /* ホーム画面：投稿カード（最大幅480px）の左どなりに置く */
-    /* 左に余白がないときは画面の左端からはみ出さない位置に収める */
-    right: min(calc(50% + 240px + 16px), calc(100% - 145px));
-    z-index: 100;
-    width: fit-content;
-    margin: 0;
-    white-space: nowrap;
+    position: relative;
+    z-index: 1;
     padding: 7px 16px;
     border: 2px solid var(--gold);
     border-radius: 999px;
@@ -128,35 +146,6 @@ body {
     box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
     font-size: clamp(12px, 0.6vw + 10px, 15px);
     font-weight: 800;
-}
-
-/* アカウント・チャット画面：本文全体の左側に置く */
-body:has(.account-page) .settings-menu,
-body:has(.user-search-form) .settings-menu {
-    right: min(calc(50% + clamp(340px, 38vw, 510px) + 12px), calc(100% - 145px));
-}
-
-/* 投稿フォーム：フォーム（最大幅660px）の左どなりに置く */
-body:has(.post-form-section) .settings-menu {
-    right: min(calc(50% + 330px + 16px), calc(100% - 145px));
-}
-
-/* チャットルーム：チャット欄（最大幅760px）の左どなりに置く */
-body:has(.chat-room-section) .settings-menu {
-    right: min(calc(50% + 380px + 16px), calc(100% - 145px));
-}
-
-.page-content {
-    min-width: 0;
-}
-
-/* 画面がせまいときは、左端に収まるよう少し小さくする */
-@media (max-width: 860px) {
-    .settings-menu {
-        top: 76px;
-        font-size: 11px;
-        padding: 5px 10px;
-    }
 }
 
 .theme-setting {
@@ -189,7 +178,7 @@ body:has(.chat-room-section) .settings-menu {
     position: sticky;
     bottom: 0;
     z-index: 10;
-    overflow: hidden;
+    overflow: visible;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 5px solid var(--gold);
     background: linear-gradient(115deg, #2b2a45 0%, #444170 50%, #555183 100%);
@@ -227,13 +216,87 @@ body:has(.chat-room-section) .settings-menu {
     position: relative;
     z-index: 1;
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: clamp(2px, 1vw, 14px);
+    gap: 14px;
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: clamp(6px, 1.5vw, 15px) clamp(4px, 2vw, 24px);
+    padding: 15px clamp(8px, 2vw, 24px);
+}
+
+/* フッターの設定ボタンとメニューをまとめる */
+.settings-area {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 設定メニューは基本、フッターの設定ボタンの上に表示する */
+.settings-area .settings-menu {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 12px);
+    white-space: nowrap;
+}
+
+/* ページごとに、高さ（top）は同じまま x の位置だけ変えて、本文と重ならないようにする */
+
+/* ホーム：投稿カード（幅400px）の左隣 */
+@media (min-width: 780px) {
+    body:has(.post-list) .settings-area .settings-menu {
+        position: fixed;
+        top: 150px;
+        right: calc(50% + 216px);
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+}
+
+/* コメント：投稿カード（幅560px）の左隣 */
+@media (min-width: 940px) {
+    body:has(.site-main > table) .settings-area .settings-menu {
+        position: fixed;
+        top: 150px;
+        right: calc(50% + 296px);
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+}
+
+/* 投稿フォーム：フォーム（幅660px）の左隣 */
+@media (min-width: 1040px) {
+    body:has(.post-form-section) .settings-area .settings-menu {
+        position: fixed;
+        top: 150px;
+        right: calc(50% + 346px);
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+}
+
+/* チャットルーム：チャット欄（幅760px）の左隣 */
+@media (min-width: 1140px) {
+    body:has(.chat-room-section) .settings-area .settings-menu {
+        position: fixed;
+        top: 150px;
+        right: calc(50% + 396px);
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+}
+
+/* アカウント・チャット一覧：ページ本体（幅いっぱい）の左隣 */
+@media (min-width: 1340px) {
+    body:has(.account-page) .settings-area .settings-menu,
+    body:has(.user-search-form) .settings-area .settings-menu {
+        position: fixed;
+        top: 150px;
+        right: calc(50% + 498px);
+        bottom: auto;
+        transform: translateY(-50%);
+    }
 }
 
 /* ナビゲーションの左右に金色の星飾りを追加 */
@@ -244,41 +307,37 @@ body:has(.chat-room-section) .settings-menu {
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 1.6em;
-    height: 1.6em;
+    width: 1.9em;
+    height: 1.9em;
     border: 2px solid var(--gold);
     border-radius: 50%;
     color: var(--gold);
     background-color: #3d3a63;
     box-shadow: 0 0 8px rgba(220, 194, 140, 0.4), inset 0 0 0 2px rgba(230, 211, 171, 0.2);
-    font-size: clamp(8px, 1vw + 6px, 20px);
+    font-size: clamp(15px, 0.7vw + 12px, 20px);
     line-height: 1;
     text-shadow: 0 0 6px rgba(220, 194, 140, 0.55);
 }
 
-.footer-nav a,
-.settings-button {
+.footer-nav a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(2px, 0.5vw, 8px);
-    min-height: clamp(36px, 4.5vw + 6px, 50px);
-    padding: clamp(3px, 0.6vw, 10px) clamp(4px, 1.8vw, 22px);
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px 22px;
     border: 2px solid var(--gold);
     border-radius: 999px;
     color: #ffffff;
     background-color: #3d3a63;
     box-shadow: 0 4px 10px rgba(25, 24, 45, 0.3), inset 0 0 0 1px rgba(230, 211, 171, 0.25);
-    font-size: clamp(8px, 1.7vw + 5px, 19px);
+    font-size: clamp(14px, 0.8vw + 11.5px, 19px);
     font-weight: 800;
     letter-spacing: 0.04em;
-    white-space: nowrap;
-    cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
-.footer-nav a::before,
-.settings-button::before {
+.footer-nav a::before {
     font-size: 1.15em;
     line-height: 1;
 }
@@ -295,13 +354,8 @@ body:has(.chat-room-section) .settings-menu {
     content: "💬";
 }
 
-.settings-button::before {
-    content: "⚙️";
-}
-
 /* ホバーしてもナビの色は固定し、浮き上がりと影で反応を伝える */
-.footer-nav a:hover,
-.settings-button:hover {
+.footer-nav a:hover {
     color: #ffffff;
     border-color: var(--gold);
     background-color: #3d3a63;
@@ -309,8 +363,7 @@ body:has(.chat-room-section) .settings-menu {
     transform: translateY(-2px);
 }
 
-.footer-nav a:focus-visible,
-.settings-button:focus-visible {
+.footer-nav a:focus-visible {
     outline-color: var(--gold);
     outline-offset: 3px;
 }
@@ -327,6 +380,19 @@ body:has(.chat-room-section) .settings-menu {
         padding: 6px 14px 6px 10px;
     }
 
+    .footer-nav {
+        gap: 3px;
+        padding: 8px 6px;
+    }
+
+    /* 狭い画面でも星飾りを表示し、少し小さくして並びやすくする */
+    .footer-nav::before,
+    .footer-nav::after {
+        width: 1.6em;
+        height: 1.6em;
+        font-size: 11px;
+    }
+
     .site-footer {
         border-top-width: 4px;
         box-shadow:
@@ -335,6 +401,11 @@ body:has(.chat-room-section) .settings-menu {
             inset 0 0 0 5px rgba(230, 211, 171, 0.28);
     }
 
+    .footer-nav a {
+        gap: 3px;
+        min-height: 44px;
+        padding: 6px 6px;
+    }
 }
 
 /* ヘッダーのラインが流れるアニメーション */

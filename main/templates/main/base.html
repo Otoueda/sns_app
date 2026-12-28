@@ -12,23 +12,24 @@
     <body>
         <header class="site-header">
             <a href="{% url 'home' %}" class="site-logo">sample_sns</a>
-            <button type="button" class="settings-button" id="settings-button">設定</button>
-            <div class="settings-menu" id="settings-menu" hidden>
-                <label class="theme-setting">
-                    <span>ダークモード</span>
-                    <input type="checkbox" id="theme-toggle">
-                </label>
-            </div>
-            <div class="page-content">
-                {% block content %}{% endblock %}
-            </div>
+        </header>
+        <main class="site-main">
+            {% block content %}{% endblock %}
         </main>
         <footer class="site-footer">
             <nav class="footer-nav">
                 <a href="{% url 'home' %}">ホーム</a>
                 <a href="{% url 'user' request.user.pk %}">アカウント</a>
                 <a href="{% url 'chat' %}">チャット</a>
-                <button type="button" class="settings-button" id="settings-button">設定</button>
+                <div class="settings-area">
+                    <button type="button" class="settings-button" id="settings-button">設定</button>
+                    <div class="settings-menu" id="settings-menu" hidden>
+                        <label class="theme-setting">
+                            <span>ダークモード</span>
+                            <input type="checkbox" id="theme-toggle">
+                        </label>
+                    </div>
+                </div>
             </nav>
         </footer>
         <script src="{% static 'main/js/base.js' %}"></script>

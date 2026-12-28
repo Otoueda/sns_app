@@ -37,8 +37,8 @@
 .post-list .post-image {
     display: block;
     min-width: 0;
-    max-width: 52%;
-    max-height: 32vh;
+    max-width: 90%;
+    max-height: 55vh;
     height: auto;
     margin: 0 auto;
     padding: 4px;
@@ -110,6 +110,29 @@
     overflow-wrap: anywhere;
 }
 
+/* 投稿後のハッシュタグ（投稿フォームのタグと同じ丸いラベル風） */
+.post-list .post-card > span {
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 3px 0;
+    padding: 3px 11px;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background-color: rgba(108, 92, 231, 0.08);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+/* ダークモードでも見やすくする */
+:root.dark-mode .post-list .post-card > span {
+    color: #ffffff;
+    border-color: rgba(139, 124, 246, 0.5);
+    background-color: rgba(139, 124, 246, 0.2);
+}
+
 /* 投稿がないときの表示の色 */
 .post-list .empty-posts {
     border-color: rgba(108, 92, 231, 0.25);
@@ -125,10 +148,43 @@
     margin-top: 8px;
 }
 
-/* 「コメントへ」は左側に表示する */
+/* 「コメントへ」は左側に表示し、投稿カードに合った枠線とフォントを付ける */
 .post-like > a {
     order: -1;
     margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 12px;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background-color: rgba(108, 92, 231, 0.08);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 触れると少し浮き上がる */
+.post-like > a:hover {
+    border-color: rgba(108, 92, 231, 0.5);
+    background-color: rgba(108, 92, 231, 0.18);
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ダークモードでも見やすくする */
+:root.dark-mode .post-like > a {
+    color: #ffffff;
+    border-color: rgba(139, 124, 246, 0.5);
+    background-color: rgba(139, 124, 246, 0.2);
+}
+
+:root.dark-mode .post-like > a:hover {
+    background-color: rgba(139, 124, 246, 0.32);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 /* ハートのボタン本体 */
@@ -403,6 +459,7 @@
     .post-create,
     .post-list .post-image,
     .post-list .post-user,
+    .post-like > a,
     .like-button {
         transition: none;
     }
@@ -412,7 +469,8 @@
         transform: none;
     }
 
-    .post-list .post-user:hover {
+    .post-list .post-user:hover,
+    .post-like > a:hover {
         transform: none;
     }
 
@@ -458,8 +516,8 @@
     }
 
     .post-list .post-image {
-        max-width: 55%;
-        max-height: 26vh;
+        max-width: 92%;
+        max-height: 45vh;
     }
 
     .post-create {
