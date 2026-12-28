@@ -145,29 +145,40 @@ def user_search(request):
         )
     return JsonResponse({"users":results})
 
-# @login_required
-# def hashtag_search(request):
-#     keyword = request.GET.get("q", "").strip()
+@login_required
+def hashtag_search(request):
+    keyword = request.GET.get("q", "").strip()
 
-#     posts = Post.objects.all()
+    posts = Post.objects.all()
 
-#     if keyword:
-#         posts = posts.filter(hashtag_search__icontains=keyword)distinct()
+    if keyword:
+        posts = posts.filter(hashtag__name__icontains=keyword).distinct()
 
-#     liked_posts_ids = Like.objects.filter(
-#         like_by=request.user
-#     ).values_list("like_to_id", flat=True)
+    liked_posts_ids = Like.objects.filter(
+        like_by=request.user
+    ).values_list("like_to_id", flat=True)
 
-#     results = []
+    results = []
 
-#     for hashtag_search in posts:
-#         results.append(
-#             {
-#                 "username":user.username,
-#                 "url": reverse("room", args=[user.pk]), # reverse：urlを返してくれる
-#             }
-#         )
-#     return JsonResponse({"users":results})
+    for post in posts:
+        results.append(
+            {
+                "id":post.pk,
+                "username":post.post_by.username,
+                "text":post.text,
+                "image":post.image.url if post.image else None,
+                "hashtag":[tag.name for tag in post.hashtag.all()], # リスト内包表記
+                "like_count":post.likes.count(),
+                "is_liked":post.pk in liked_posts_ids,
+                "url": reverse("comment", args=[post.pk]),
+                "like_url": reverse("like", args=[post.pk]),
+                "user_url":reverse("user", args=[post.post_by.pk]),
+            }
+        )
+    return JsonResponse({
+        "posts":results,
+        "keyword":keyword,
+        })
 
 @login_required
 def comment(request, post_id):

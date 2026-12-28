@@ -3,10 +3,7 @@
     const searchInput = searchForm.querySelector("input[name='q']");
     const userList = document.querySelector("#chat-user-list");
     
-
-    //ユーザー表示用の関数
     const showUsers = (users) => {
-        // 今表示されている一覧を空にする
         userList.innerHTML = "";
 
         if (users.length === 0) {
@@ -26,7 +23,6 @@
         });
     };
 
-    //ユーザー検索の関数
     const searchUsers = async () => {
         const param = new URLSearchParams({ q: searchInput.value });
         const url = `${searchForm.dataset.searchUrl}?${param}`;
@@ -52,7 +48,6 @@
     searchInput.addEventListener("input", () => {
         clearTimeout(timerId);
         timerId = setTimeout(searchUsers, 300);
-        // searchUsers();
     });
 
     searchForm.addEventListener("submit", (event) => {
