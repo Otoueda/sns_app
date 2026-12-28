@@ -2,37 +2,28 @@ const hashtagInput = document.querySelector("#hashtag");
 const tagButton = document.getElementById("tag-button");
 const tagList = document.getElementById("tag-list");
 
-// ハッシュタグを管理する配列
 let hashtags = [];
 
-// タグ化ボタンを押したときの処理
 tagButton.addEventListener("click", () => {
 
-    // 入力された文字を取得
     const tag = hashtagInput.value.trim().replace(/^#+/, "");
 
-    // 空欄なら何もしない
     if (tag === "") {
         hashtagInput.value = "";
         return;
     }
 
-    // 重複チェック
     if (hashtags.includes(tag)) {
         return;
     }
 
-    // 配列に追加
     hashtags.push(tag);
 
-    // タグ一覧を更新
     displayHashtags();
 
-    // 入力欄を空にする
     hashtagInput.value = "";
 });
 
-// タグ一覧を表示する関数
 function displayHashtags() {
 
     tagList.innerHTML = "";
@@ -47,7 +38,6 @@ function displayHashtags() {
         hiddenInput.name = "hashtags";
         hiddenInput.value = tag;
 
-        // 削除ボタン
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "×";
         deleteButton.type = "button";

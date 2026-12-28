@@ -9,11 +9,19 @@
 
 {% block extra_js %}
 <script src="{% static 'main/js/like.js' %}"></script>
+<script src="{% static 'main/js/hashtag_search.js' %}"></script>
 <script src="{% static 'main/js/bookmark.js' %}"></script>
 {% endblock %}
 
 {% block content %}
-<div class="post-list">
+<form method="get" class="hashtag-search-form" id="hashtag-search-form" data-search-url="{% url 'hashtag_search' %}">
+    <input type="search" name="q" value="{{ keyword }}" placeholder="ハッシュタグで検索" aria-label="ハッシュタグで検索">
+    <button type="submit" class="primary-button">検索</button>
+</form>
+<form id="csrf-token-form" hidden>
+    {% csrf_token %}
+</form>
+<div class="post-list" id="post-list">
     {% for post in posts %}
         <article class="post-card">
             <div class="post-header">
@@ -46,10 +54,10 @@
             </div>
         </article>
     {% empty %}
-        <section class="empty-posts">
-            <h2>とうこうない</h2>
-            <p>投稿しよう</p>
-        </section>
+    <section class="empty-posts">
+        <h2>とうこうない</h2>
+        <p>投稿しよう</p>
+    </section>
     {% endfor %}
 </div>
 

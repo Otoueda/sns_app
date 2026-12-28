@@ -6,6 +6,51 @@
     --background: #faf8f4;
 }
 
+/* ハッシュタグ検索フォーム（投稿カードと同じ幅にそろえる） */
+.hashtag-search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto 20px;
+}
+
+.hashtag-search-form input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    outline: none;
+    color: var(--ink);
+    background-color: var(--surface);
+    box-shadow: 0 4px 14px rgba(30, 28, 45, 0.06);
+    font-size: clamp(15px, 0.35vw + 14px, 17px);
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.hashtag-search-form input[type="search"]::placeholder {
+    color: var(--muted);
+}
+
+.hashtag-search-form input[type="search"]:hover {
+    border-color: var(--accent-light);
+}
+
+.hashtag-search-form input[type="search"]:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(91, 75, 224, 0.18);
+}
+
+.hashtag-search-form .primary-button {
+    flex: 0 0 auto;
+    min-width: 92px;
+    min-height: 46px;
+    padding: 0 20px;
+}
+
 /* 投稿一覧の間隔 */
 .post-list {
     gap: 0;
@@ -101,10 +146,69 @@
     overflow-wrap: anywhere;
 }
 
-/* 投稿がないときの表示の色 */
+/* 検索結果のユーザー名と本文の間隔をそろえる */
+.post-list .post-card > .post-user {
+    margin-bottom: 6px;
+}
+
+/* 投稿に付いたハッシュタグを丸いラベルで並べる */
+.post-list .post-card > span,
+.post-list .post-hashtag {
+    display: inline-block;
+    max-width: 100%;
+    margin: 6px 3px 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background-color: rgba(108, 92, 231, 0.1);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* 検索結果のハッシュタグは中央にまとめて並べる */
+.post-list .post-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.post-list .post-hashtags .post-hashtag {
+    margin: 0;
+}
+
+/* 検索結果のいいね欄がカードの右下に来るようにする */
+.post-list .post-card > .post-like {
+    margin-top: 8px;
+}
+
+/* 投稿がないときの表示 */
 .post-list .empty-posts {
-    border-color: rgba(108, 92, 231, 0.25);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    border: 2px dashed rgba(108, 92, 231, 0.25);
+    border-radius: 14px;
+    color: var(--muted);
     background: linear-gradient(180deg, #ffffff 0%, #f3f1ff 100%);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.post-list .empty-posts h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: clamp(17px, 0.8vw + 14px, 21px);
+    font-weight: 800;
+}
+
+.post-list .empty-posts p {
+    margin: 0;
 }
 
 /* いいねとブックマークを同じ行に並べる */
@@ -589,6 +693,7 @@
     .post-create,
     .post-list .post-image,
     .post-list .post-user,
+    .hashtag-search-form input[type="search"],
     .like-button,
     .bookmark-button {
         transition: none;
@@ -653,6 +758,16 @@
 
 /* スマートフォン向けの調整 */
 @media (max-width: 600px) {
+    .hashtag-search-form {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .hashtag-search-form .primary-button {
+        min-width: 80px;
+        padding: 0 14px;
+    }
+
     .post-list {
         gap: 0;
     }
