@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag
+from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag,Bookmark
 from django.urls import reverse
 from django.db.models import Count
 
@@ -161,5 +161,25 @@ def comment(request, post_id):
         "comments":comments,
     }
     return render(request, "main/comment.html", context)
+
+login_required
+def bookmark(request, post_id):
+    post = get_object_or_404(Post,pk=post_id)
+    bookmarks = Bookmark.objects.filter(bookmark_by=request.user, bookmark_to=post)
+    if bookmarks.exists():
+        bookmarks.delete()
+        is_bookmarked = False
+    else:
+        Bookmark.objects.create(bookmark_by=request.user, bookmark_to=post)
+        is_bookmarked = True
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+                "is_liked": is_bookmarked,
+            }
+        )
+    return redirect("home")
+
+
 
 

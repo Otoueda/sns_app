@@ -109,4 +109,15 @@ class Meta:
                 name="comment_parent_before_child",
             ),
         ]
+class Bookmark(models.Model):
+    bookmark_by = models.ForeignKey(
+             User,
+             on_delete=models.CASCADE,
+             related_name="bookmark_posts",
+         )
+    bookmark_to= models.ForeignKey(
+             Post,
+             on_delete=models.CASCADE,
+             related_name="bookmarks"
+        )
     
