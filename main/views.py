@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag
+from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag,Bookmark
 from django.urls import reverse
 from django.db.models import Count
 
@@ -12,9 +12,13 @@ def home(request):
     liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
         "like_to_id", flat=True
     )
+    bookmarked_post_ids = Bookmark.objects.filter(bookmark_by=request.user).values_list(
+        "bookmark_to_id", flat=True
+    )
     context = {
         "posts" : posts,
-        "liked_post_ids" : liked_post_ids
+        "liked_post_ids" : liked_post_ids,
+        "bookmarked_post_ids" : bookmarked_post_ids,
     }
     return render(request, "main/home.html", context)
 
@@ -48,6 +52,8 @@ def user(request,user_id):
         posts = posts.order_by("-like_count", "-post_at")
     elif sort == "old":
         posts = posts.order_by("post_at")
+    elif sort == "bookmark":
+        posts = Post.objects.filter(bookmarks_posts__bookmark_by=account_user)
     else:
         sort = "new"
         posts = posts.order_by("-post_at")
@@ -149,17 +155,48 @@ def user_search(request):
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
     comments = Comment.objects.filter(post=post).order_by("chat_at")
-    if request.method == "POST":
-        content = request.POST["comment"]
-        Comment.objects.create(
-            content=content,
-            sent_by=request.user,
-            post=post,
-        )
     context = {
         "post": post,
         "comments":comments,
     }
     return render(request, "main/comment.html", context)
+
+@login_required
+def bookmark(request, post_id):
+    post = get_object_or_404(Post,pk=post_id)
+    bookmarks = Bookmark.objects.filter(bookmark_by=request.user, bookmark_to=post)
+    if bookmarks.exists():
+        bookmarks.delete()
+        is_bookmarked = False
+    else:
+        Bookmark.objects.create(bookmark_by=request.user, bookmark_to=post)
+        is_bookmarked = True
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+                "is_liked": is_bookmarked,
+            }
+        )
+    return redirect("home")
+
+@login_required
+@require_POST
+def comment_async(request,post_id):
+    post = get_object_or_404(Post,pk=post_id)
+    content = request.POST["comment"]
+    Comment.objects.create(
+        content=content,
+        sent_by=request.user,
+        post=post,
+    )
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+            "text":content,
+            "sent_by":request.user.username,
+            }
+        )
+    return redirect("comment",post_id=post.pk)
+
 
 

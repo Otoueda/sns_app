@@ -20,19 +20,19 @@
     </div>
     <p class="post-caption">{{ post.text|linebreaksbr }}</p>
 </article>
-<table>
+<h1>この投稿に対してのコメント</h1>
+<table id="comments" class="comments">
     {% for comment in comments %}
         <tr>
             <td>{{ comment.content }}</td>
             <td>{{ comment.sent_by }}</td>
         </tr>
     {% endfor %}
-    <h1>この投稿に対してのコメント</h1>
 </table>
- <form action="{% url 'comment' post.id %}" method="POST">
+ <form action="{% url 'comment' post.id %}" method="POST" class="comment_form">
     {% csrf_token %}
-    <label>コメント<input type="text" name="comment"></label>
-    <input type="submit">
+    <label>コメント<input type="text" name="comment" maxlength="500"></label>
+    <input type="submit" class="comment-send-button">
     <a href="{% url 'home' %}">戻る</a>
 </form>
 {% endblock %}

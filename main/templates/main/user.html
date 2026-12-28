@@ -14,6 +14,14 @@
 {% block header %}{% endblock %}
 
 {% block content %}
+<div class="sort-tabs">
+        <button type="button" class="sort-tab{% if sort == 'new' %} is-active{% endif %}" data-sort="new">新しい順</button>
+        <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">いいね順</button>
+        <button type="button" class="sort-tab{% if sort == 'old' %} is-active{% endif %}" data-sort="old">古い順</button>
+        {% if account_user == request.user %}
+            <button type="button" class="sort-tab{% if sort == 'bookmark' %} is-active{% endif %}" data-sort="bookmark">ブックマーク</button>
+        {% endif %}
+</div>
 <section class="account-page">
     <div class="account-profile">
         <h1 class="account-name">{{ account_user.username }}</h1>
