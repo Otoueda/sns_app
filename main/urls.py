@@ -13,5 +13,6 @@ urlpatterns = [
     path("room/<int:user_id>",views.chat_room,name="room"),
     path("comment/<int:post_id>",views.comment,name="comment"),
     path("hashtag/search/",views.hashtag_search,name="hashtag_search"),
+    path("bookmark/<int:post_id>",views.bookmark,name="bookmark"),
     path("comment_async/<int:post_id>",views.comment_async,name="comment_async"),
 ]

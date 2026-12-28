@@ -74,7 +74,7 @@
 
             const likeCount = document.createElement("span");
             likeCount.classList.add("like-count");
-            likeCount.textContent = post.like_Count;
+            likeCount.textContent = post.like_count;
 
             likeForm.append(csrfInput);
             likeForm.append(likeButton);
