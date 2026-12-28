@@ -14,7 +14,7 @@
 /* 投稿カードをコンパクトな枠で囲む */
 .post-list .post-card {
     width: 100%;
-    max-width: 400px;
+    max-width: 520px;
     margin: 0 auto 12px;
     padding: 10px 12px 12px;
     border: 1px solid rgba(108, 92, 231, 0.3);
@@ -37,7 +37,7 @@
 .post-list .post-image {
     display: block;
     min-width: 0;
-    max-width: 90%;
+    max-width: 100%;
     max-height: 55vh;
     height: auto;
     margin: 0 auto;
@@ -594,7 +594,7 @@
 /* 新規投稿ボタン（紫グラデーションの丸いボタン） */
 .post-create {
     position: fixed;
-    left: calc(50% + 272px);
+    left: calc(50% + 282px);
     right: auto;
     bottom: 112px;
     z-index: 100;
@@ -730,7 +730,7 @@
     }
 
     .post-list .post-image {
-        max-width: 92%;
+        max-width: 100%;
         max-height: 45vh;
     }
 
