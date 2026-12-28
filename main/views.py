@@ -12,9 +12,13 @@ def home(request):
     liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
         "like_to_id", flat=True
     )
+    bookmarked_post_ids = Bookmark.objects.filter(bookmark_by=request.user).values_list(
+        "bookmark_to_id", flat=True
+    )
     context = {
         "posts" : posts,
-        "liked_post_ids" : liked_post_ids
+        "liked_post_ids" : liked_post_ids,
+        "bookmarked_post_ids" : bookmarked_post_ids,
     }
     return render(request, "main/home.html", context)
 
@@ -48,6 +52,8 @@ def user(request,user_id):
         posts = posts.order_by("-like_count", "-post_at")
     elif sort == "old":
         posts = posts.order_by("post_at")
+    elif sort == "bookmark":
+        posts = Post.objects.filter(bookmarks_posts__bookmark_by=account_user)
     else:
         sort = "new"
         posts = posts.order_by("-post_at")

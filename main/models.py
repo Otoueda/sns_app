@@ -113,11 +113,11 @@ class Bookmark(models.Model):
     bookmark_by = models.ForeignKey(
              User,
              on_delete=models.CASCADE,
-             related_name="bookmark_posts",
+             related_name="bookmark_user",
          )
     bookmark_to= models.ForeignKey(
              Post,
              on_delete=models.CASCADE,
-             related_name="bookmarks"
+             related_name="bookmarks_posts"
         )
     

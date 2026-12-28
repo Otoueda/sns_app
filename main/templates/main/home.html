@@ -40,7 +40,7 @@
                 <form method="post" action="{% url 'bookmark' post.pk %}" class="post-bookmark">
                     {% csrf_token %}
                     <button type="submit" class="bookmark-button{% if post.pk in bookmarked_post_ids %} is-bookmarked{% endif %}">
-                        {% if post.pk in bookmaeked_post_ids %}★{% else %}☆{% endif %}
+                        {% if post.pk in bookmarked_post_ids %}★{% else %}☆{% endif %}
                     </button>
                 </form>
             </div>
