@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from .models import User, Post, Like, ChatRoom, Chat, Comment
+from .models import User, Post, Like, ChatRoom, Chat, Comment, Hashtag
 from django.urls import reverse
 from django.db.models import Count
 
@@ -20,13 +20,20 @@ def home(request):
 
 def postform(request):
     if request.method == "POST":
-        Post.objects.create(
+        tag_inputs = request.POST.getlist("hashtags")
+        tag_list = []
+        for tag_input in tag_inputs:
+            hashtag, _ = Hashtag.objects.get_or_create(
+                name=tag_input
+            )
+            tag_list.append(hashtag)
+        post = Post.objects.create(
             text=request.POST.get("text"),
             image=request.FILES.get("image"),
             post_by=request.user,
-        )
-        return redirect("home")
-        
+        ).hashtag.set(tag_list)
+            
+        return redirect("home")   
 
     return render(request,"main/postform.html")
 
@@ -141,12 +148,18 @@ def user_search(request):
 @login_required
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
-    comments = Comment.objects.filter(post=post)
+    comments = Comment.objects.filter(post=post).order_by("chat_at")
+    if request.method == "POST":
+        content = request.POST["comment"]
+        Comment.objects.create(
+            content=content,
+            sent_by=request.user,
+            post=post,
+        )
     context = {
         "post": post,
         "comments":comments,
     }
-    print(context)
     return render(request, "main/comment.html", context)
 
 

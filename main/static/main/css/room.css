@@ -274,3 +274,45 @@
         transform: none;
     }
 }
+
+/* ダークモードでも文字が見えやすいように背景を暗い色に切り替える */
+:root.dark-mode .chat-room-header a {
+    border-color: var(--line);
+    background-color: var(--surface);
+}
+
+:root.dark-mode .chat-room-header a:hover {
+    border-color: var(--accent);
+    background-color: rgba(139, 124, 246, 0.25);
+}
+
+:root.dark-mode .chat-messages {
+    border-color: var(--line);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+}
+
+:root.dark-mode .chat-message {
+    border-color: var(--line);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+:root.dark-mode .chat-message.my-message {
+    border-color: rgba(139, 124, 246, 0.45);
+    background: linear-gradient(135deg, #3a3560 0%, #463f76 100%);
+}
+
+:root.dark-mode .empty-chats {
+    border-color: rgba(139, 124, 246, 0.4);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+}
+
+:root.dark-mode .chat-room textarea {
+    border-color: var(--line);
+    background-color: var(--surface);
+}
+
+:root.dark-mode .chat-room textarea:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.25);
+}

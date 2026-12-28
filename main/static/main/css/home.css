@@ -14,9 +14,9 @@
 /* 投稿カードをコンパクトな枠で囲む */
 .post-list .post-card {
     width: 100%;
-    max-width: 480px;
-    margin: 0 auto 15px;
-    padding: 12px 14px 14px;
+    max-width: 400px;
+    margin: 0 auto 12px;
+    padding: 10px 12px 12px;
     border: 1px solid rgba(108, 92, 231, 0.3);
     border-radius: 14px;
     background-color: var(--surface);
@@ -29,7 +29,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     text-align: center;
 }
 
@@ -37,8 +37,13 @@
 .post-list .post-image {
     display: block;
     min-width: 0;
+<<<<<<< HEAD
     max-width: 80%;
     max-height: 55vh;
+=======
+    max-width: 52%;
+    max-height: 32vh;
+>>>>>>> 051c9aeb2fc5ab463e050241ec1061985370ebb6
     height: auto;
     margin: 0 auto;
     padding: 4px;
@@ -60,12 +65,12 @@
 .post-list .post-user {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 12px;
+    gap: 5px;
+    padding: 2px 10px;
     border-radius: 999px;
     color: var(--accent-dark);
     background-color: rgba(108, 92, 231, 0.1);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -96,15 +101,15 @@
 
 /* 投稿の本文（軽い枠線付き・中央寄せ・25文字を超えたら改行） */
 .post-list .post-caption {
-    max-width: calc(25em + 22px);
+    max-width: calc(25em + 18px);
     margin: 0 auto;
-    padding: 8px 10px;
+    padding: 6px 8px;
     border: 1px solid rgba(108, 92, 231, 0.18);
     border-radius: 10px;
     background-color: var(--background);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
-    line-height: 1.8;
+    line-height: 1.7;
     text-align: center;
     word-break: break-all;
     overflow-wrap: anywhere;
@@ -121,8 +126,14 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
-    margin-top: 10px;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+/* 「コメントへ」は左側に表示する */
+.post-like > a {
+    order: -1;
+    margin-right: auto;
 }
 
 /* ハートのボタン本体 */
@@ -131,14 +142,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border: 0;
     border-radius: 50%;
     color: var(--muted);
     background-color: transparent;
-    font-size: 26px;
+    font-size: 22px;
     line-height: 1;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -223,7 +234,7 @@
 .like-count {
     min-width: 1.2em;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1;
 }
@@ -447,13 +458,18 @@
     }
 
     .post-list .post-card {
-        padding: 10px 12px 12px;
+        padding: 8px 10px 10px;
         border-radius: 12px;
     }
 
     .post-list .post-image {
+<<<<<<< HEAD
         max-width: 85%;
         max-height: 45vh;
+=======
+        max-width: 55%;
+        max-height: 26vh;
+>>>>>>> 051c9aeb2fc5ab463e050241ec1061985370ebb6
     }
 
     .post-create {

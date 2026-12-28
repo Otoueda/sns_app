@@ -23,22 +23,29 @@
                 <span class="post-user">
                     <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
                 </span>
+<<<<<<< HEAD
                 {# ここから投稿日時を表示する部分を追加 #}
                 <time datetime="{{ post.post_at|date:'c' }}"class="relative-time">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
                 </time>
 
+=======
+>>>>>>> 051c9aeb2fc5ab463e050241ec1061985370ebb6
                 {% if post.image %}
                     <img src="{{ post.image.url }}" alt="Post Image" class="post-image">
                 {% endif %}
             </div>
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
+            {% for hashtag in post.hashtag.all %}
+                <span>#{{ hashtag.name }}</span>
+            {% endfor %}
             <form method="post" action="{% url 'like' post.pk %}" class="post-like">
                 {% csrf_token %}
                 <button type="submit" class="like-button{% if post.pk in liked_post_ids %} is-liked{% endif %}">
                     {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
                 </button>
                 <span class="like-count">{{ post.likes.count }}</span>
+                <a href="{% url 'comment' post.pk %}">コメントへ</a>
             </form>
         </article>
     {% empty %}

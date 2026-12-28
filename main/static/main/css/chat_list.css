@@ -57,7 +57,9 @@
     list-style: none;
 }
 
-.chat-list-link {
+/* 検索結果のリンク（.chat-user）も最初の一覧と同じカードの見た目にする */
+.chat-list-link,
+.chat-list .chat-user {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -73,7 +75,8 @@
 }
 
 /* 名前の左に丸いアイコンを表示する */
-.chat-list-link::before {
+.chat-list-link::before,
+.chat-list .chat-user::before {
     content: "";
     flex: 0 0 40px;
     width: 40px;
@@ -83,7 +86,8 @@
 }
 
 /* マウスを乗せたときの動き */
-.chat-list-link:hover {
+.chat-list-link:hover,
+.chat-list .chat-user:hover {
     border-color: var(--accent);
     box-shadow: 0 6px 18px rgba(108, 92, 231, 0.18);
     color: var(--accent-dark);
@@ -118,12 +122,14 @@
         gap: 10px;
     }
 
-    .chat-list-link {
+    .chat-list-link,
+    .chat-list .chat-user {
         gap: 12px;
         padding: 12px 14px;
     }
 
-    .chat-list-link::before {
+    .chat-list-link::before,
+    .chat-list .chat-user::before {
         flex-basis: 34px;
         width: 34px;
         height: 34px;
@@ -133,7 +139,24 @@
 /* 動きを減らす設定のユーザーには切り替えを控える */
 @media (prefers-reduced-motion: reduce) {
     .user-search-form input[type="search"],
-    .chat-list-link {
+    .chat-list-link,
+    .chat-list .chat-user {
         transition: none;
     }
+}
+
+/* ダークモードでも検索欄の文字が見えるように背景を暗くする */
+:root.dark-mode .user-search-form input[type="search"] {
+    border-color: var(--line);
+    background-color: var(--surface);
+}
+
+:root.dark-mode .user-search-form input[type="search"]:hover {
+    border-color: var(--accent);
+}
+
+:root.dark-mode .user-search-form input[type="search"]:focus {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.25);
 }

@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}ホーム{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/comment.css' %}">
+{% endblock %}
+
+{% block content %}
+<article class="post-card">
+    <div class="post-header">
+        <span class="post-user">
+            <a href="{% url 'user' post.post_by.id %}">{{ post.post_by.username }}</a>
+        </span>
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="Post Image" class="post-image">
+        {% endif %}
+    </div>
+    <p class="post-caption">{{ post.text|linebreaksbr }}</p>
+</article>
+<table>
+    {% for comment in comments %}
+        <tr>
+            <td>{{ comment.content }}</td>
+            <td>{{ comment.sent_by }}</td>
+        </tr>
+    {% endfor %}
+    <h1>この投稿に対してのコメント</h1>
+</table>
+ <form action="{% url 'comment' post.id %}" method="POST">
+    {% csrf_token %}
+    <label>コメント<input type="text" name="comment"></label>
+    <input type="submit">
+    <a href="{% url 'home' %}">戻る</a>
+</form>
+{% endblock %}
+
