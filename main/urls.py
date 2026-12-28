@@ -12,4 +12,5 @@ urlpatterns = [
     path('post/<int:post_id>/like', views.like, name='like'),
     path("room/<int:user_id>",views.chat_room,name="room"),
     path("comment/<int:post_id>",views.comment,name="comment"),
+    path("comment_async/<int:post_id>",views.comment_async,name="comment_async"),
 ]

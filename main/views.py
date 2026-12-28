@@ -149,17 +149,30 @@ def user_search(request):
 def comment(request, post_id):
     post=get_object_or_404(Post,id=post_id)
     comments = Comment.objects.filter(post=post).order_by("chat_at")
-    if request.method == "POST":
-        content = request.POST["comment"]
-        Comment.objects.create(
-            content=content,
-            sent_by=request.user,
-            post=post,
-        )
     context = {
         "post": post,
         "comments":comments,
     }
     return render(request, "main/comment.html", context)
+
+@login_required
+@require_POST
+def comment_async(request,post_id):
+    post = get_object_or_404(Post,pk=post_id)
+    content = request.POST["comment"]
+    Comment.objects.create(
+        content=content,
+        sent_by=request.user,
+        post=post,
+    )
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+            "text":content,
+            "sent_by":request.user.username,
+            }
+        )
+    return redirect("comment",post_id=post.pk)
+
 
 
