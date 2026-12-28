@@ -1,10 +1,14 @@
 {% extends "main/base.html" %}
 {% load static %}
 
-{% block title %}ホーム{% endblock %}
+{% block title %}詳細{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'main/css/comment.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/comment_async.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -20,19 +24,19 @@
     </div>
     <p class="post-caption">{{ post.text|linebreaksbr }}</p>
 </article>
-<table>
+<table id="comments">
     {% for comment in comments %}
         <tr>
             <td>{{ comment.content }}</td>
             <td>{{ comment.sent_by }}</td>
         </tr>
     {% endfor %}
-    <h1>この投稿に対してのコメント</h1>
 </table>
- <form action="{% url 'comment' post.id %}" method="POST">
+<h1>この投稿に対してのコメント</h1>
+ <form action="{% url 'comment_async' post.id %}" method="POST" class="comment_form">
     {% csrf_token %}
-    <label>コメント<input type="text" name="comment"></label>
-    <input type="submit">
+    <label>コメント<input type="text" name="comment" id="comment-input"></label>
+    <button type="submit" class="comment-send-button">送信</button>
     <a href="{% url 'home' %}">戻る</a>
 </form>
 {% endblock %}
