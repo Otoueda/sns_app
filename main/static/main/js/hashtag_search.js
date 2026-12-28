@@ -49,7 +49,7 @@
 
             const likeForm = document.createElement("form");
             likeForm.method = "post";
-            likeForm.action = `/sns_app/post/${post.id}/like`;
+            likeForm.action = post.like_url;
             likeForm.classList.add("post-like");
             
             const csrfToken = document.querySelector(
